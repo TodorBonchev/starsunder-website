@@ -3,55 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a0e27">
-    <meta name="description" content="Starsunder is an intense multiplayer spaceship arena game.">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;500;600&display=swap">
+    <meta name="theme-color" content="#091116">
+    <meta name="description" content="Starsunder: inertia-driven spaceship combat for PC and Android. Explore six ships, four pilots, seven arenas, and a six-mission campaign. Join the playtest.">
+    <meta property="og:title" content="Starsunder — Own the orbit.">
+    <meta property="og:description" content="Six ships. Four pilots. Your way to fight. Inertia-driven arena combat and a six-mission solo campaign.">
+    <meta property="og:image" content="starsunder-cover-3.jpg">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/png" href="starsunder-logo-500.png">
     <link rel="apple-touch-icon" href="starsunder-logo-500.png">
-    <title>Starsunder - Spaceship Arena Game</title>
-    <link rel="stylesheet" href="style.css?v=41">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/striker-veteran.webp">
+    <link rel="stylesheet" href="reel.css?v=42">
+    <link rel="stylesheet" href="style.css?v=42">
+    <title>Starsunder — Own the orbit.</title>
 </head>
 <body>
-    <canvas id="stars-canvas"></canvas>
-    
-    <div class="container">
-        <section class="hero">
-            <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src="hero-gameplay.mp4" data-src-narrow="hero-gameplay-mobile.mp4"></video>
-            <div class="hero-stills" aria-hidden="true">
-                <img class="hero-still" alt="" data-src="hero-still-nova.jpg">
-                <img class="hero-still" alt="" data-src="hero-still-cone.jpg">
-                <img class="hero-still" alt="" data-src="hero-still-lock.jpg">
-            </div>
-            <div class="hero-content">
-                <p class="eyebrow">Multiplayer space combat</p>
-                <h1 class="glitch" data-text="STARSUNDER">STARSUNDER</h1>
-                <p class="tagline">Intense arena battles. Zero compromise.</p>
-                <p class="description">Pilot elite ships, outplay opponents, and dominate the stars in fast-paced multiplayer matches.</p>
-                <p class="description">Developed by <a href="https://starsunderstudio.com/" target="_blank" rel="noopener noreferrer">Starsunder Studio</a>.</p>
-                <div class="cta-buttons">
-                    <a class="btn btn-primary" href="https://groups.google.com/g/starsunder-beta-pilots" target="_blank" rel="noopener noreferrer">Become a Tester (Google Group)</a>
-                    <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.starsunderstudio.starsunder" target="_blank" rel="noopener noreferrer">Download the Game</a>
-                    <a class="btn btn-primary" href="https://drive.google.com/file/d/129R_GZ-BtbEEM9Xbn3rD3-jcOwAPbcdf/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Android Pre-Release Build</a>
-                    <a class="btn btn-primary" href="https://store.steampowered.com/app/5506880/Starsunder/" target="_blank" rel="noopener noreferrer">Steam Beta</a>
-                    <button class="btn btn-secondary" onclick="scrollToSection('#about')">Learn More</button>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="wordmark" href="#top" aria-label="Starsunder home"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 0 29 31 19 25 16 40 13 25 3 31Z" fill="currentColor"/></svg>STARSUNDER<span class="wordmark-dot">.</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+        <nav id="site-nav" aria-label="Main navigation"><a href="#fleet">The fleet</a><a href="#pilots">Pilots</a><a href="#campaign">Campaign</a><a href="#gameplay">Gameplay</a><a class="nav-cta" href="#play">Join playtest <span aria-hidden="true">↗</span></a></nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+            <div class="hero-nebula" aria-hidden="true"></div>
+            <div class="hero-inner section-shell">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="status-dot"></span> IN DEVELOPMENT. READY TO PLAY.</p>
+                    <h1 id="hero-title">HOLD YOUR NERVE. <br><span>OWN THE ORBIT.</span></h1>
+                    <p class="hero-description">Momentum is your weapon. Master your drift, make your shot, and turn a close call into a counterattack.</p>
+                    <div class="hero-actions"><a class="button button-primary" href="https://store.steampowered.com/app/5506880/Starsunder/" target="_blank" rel="noopener noreferrer">Join the Steam playtest <span aria-hidden="true">↗</span></a><a class="text-link" href="#gameplay"><span class="play-icon" aria-hidden="true">▶</span> Watch gameplay</a></div>
+                    <p class="platform-note">PC via Steam <span>/</span> Android closed testing</p>
                 </div>
+                <div class="hero-art" aria-label="Striker ship wearing the Sunburst skin">
+                    <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><div class="orbit-axis" aria-hidden="true"></div>
+                    <span class="art-coordinate" aria-hidden="true">VECTOR / 021.8 <br>THRUST / ACTIVE</span>
+                    <div class="hero-ship-wrap"><span class="engine-trail trail-one" aria-hidden="true"></span><span class="engine-trail trail-two" aria-hidden="true"></span><img class="hero-ship" src="assets/striker-veteran.webp" alt="Striker in orange and silver Sunburst livery" width="500" height="500" fetchpriority="high"></div>
+                    <div class="ship-callout"><span class="status-dot"></span><div><span class="micro">STRIKER / SUNBURST</span><p>Built to close the distance.</p></div><span class="callout-line" aria-hidden="true"></span></div>
+                    <span class="art-cross cross-one" aria-hidden="true">+</span><span class="art-cross cross-two" aria-hidden="true">+</span>
+                </div>
+                <div class="hero-footer"><p>TOP-DOWN COMBAT. <br><strong>EVERY VECTOR MATTERS.</strong></p><div class="hero-stats"><span><strong>2–8</strong> PLAYERS</span><span><strong>06</strong> SHIPS</span><span><strong>07</strong> ARENAS</span></div><a href="#fleet" class="explore-link">Explore your arsenal <span aria-hidden="true">↓</span></a></div>
             </div>
-            <a class="scroll-cue" href="#gameplay" aria-label="Scroll to gameplay videos">
-                <span class="scroll-cue-chevron">&#9662;</span>
-            </a>
         </section>
 
-        <section id="gameplay" class="reel" aria-labelledby="reel-title">
-            <p class="eyebrow">Live gameplay &middot; real matches</p>
-            <h2 id="reel-title">Combat Reel</h2>
-            <p class="reel-intro">Five clips straight from real matches on a phone, touch controls and all. Tap a clip to jump in, or just let it roll.</p>
+        <section id="fleet" class="fleet section-shell" aria-labelledby="fleet-title">
+            <div class="section-heading"><div><p class="eyebrow">01 / CHOOSE YOUR HULL</p><h2 id="fleet-title">SIX SHIPS. <br><span class="muted">SIX WAYS TO FIGHT.</span></h2></div><p>One offensive ability. One defensive ability. <br>Six very different ways to take control. <br><span class="subtle">Explore the fleet and try on its skins.</span></p></div>
+            <div class="ship-tabs" role="tablist" aria-label="Choose a ship"><button class="ship-tab" id="ship-tab-striker" type="button" role="tab" aria-selected="true" aria-controls="ship-panel" tabindex="0" data-ship="striker"><span class="ship-tab-number">01</span><img src="assets/striker-stock.webp" width="90" height="90" alt="" loading="lazy"><span>Striker</span></button>
+<button class="ship-tab" id="ship-tab-cruiser" type="button" role="tab" aria-selected="false" aria-controls="ship-panel" tabindex="-1" data-ship="cruiser"><span class="ship-tab-number">02</span><img src="assets/cruiser-stock.webp" width="90" height="90" alt="" loading="lazy"><span>Cruiser</span></button>
+<button class="ship-tab" id="ship-tab-interceptor" type="button" role="tab" aria-selected="false" aria-controls="ship-panel" tabindex="-1" data-ship="interceptor"><span class="ship-tab-number">03</span><img src="assets/interceptor-stock.webp" width="90" height="90" alt="" loading="lazy"><span>Interceptor</span></button>
+<button class="ship-tab" id="ship-tab-machinegunner" type="button" role="tab" aria-selected="false" aria-controls="ship-panel" tabindex="-1" data-ship="machinegunner"><span class="ship-tab-number">04</span><img src="assets/machinegunner-stock.webp" width="90" height="90" alt="" loading="lazy"><span>Machinegunner</span></button>
+<button class="ship-tab" id="ship-tab-yf23" type="button" role="tab" aria-selected="false" aria-controls="ship-panel" tabindex="-1" data-ship="yf23"><span class="ship-tab-number">05</span><img src="assets/yf23-stock.webp" width="90" height="90" alt="" loading="lazy"><span>YF-23</span></button>
+<button class="ship-tab" id="ship-tab-hunter" type="button" role="tab" aria-selected="false" aria-controls="ship-panel" tabindex="-1" data-ship="hunter"><span class="ship-tab-number">06</span><img src="assets/hunter-stock.webp" width="90" height="90" alt="" loading="lazy"><span>Hunter</span></button></div>
+            <div class="ship-panel" id="ship-panel" role="tabpanel" aria-labelledby="ship-tab-striker" tabindex="0">
+                <div class="ship-display" data-tier="stock"><span class="display-corner corner-top" aria-hidden="true"></span><span class="display-corner corner-bottom" aria-hidden="true"></span><span class="micro display-id">HULL / <span id="hull-number">01</span></span><div class="ship-reticle" aria-hidden="true"></div><div class="skin-aura" aria-hidden="true"></div><img id="fleet-ship" src="assets/striker-stock.webp" alt="Striker, stock hull" width="500" height="500" loading="lazy"><div class="paint-caption"><span class="micro">SELECTED LIVERY</span><strong id="skin-name">Stock</strong></div></div>
+                <div class="ship-info"><p class="eyebrow" id="ship-role">CLOSE-RANGE ASSAULT</p><h3 id="ship-name">Striker</h3><p class="ship-description" id="ship-description">Close the gap with a plasma-charged dash. Turn incoming fire back on the ships that thought they had you.</p><div class="ability"><span class="ability-mark" aria-hidden="true">↗</span><div><p class="micro">OFFENSIVE</p><h4 id="offense-name">Plasma Ram</h4><p id="offense-description">Aim a damaging dash and drive straight into your target.</p></div></div><div class="ability"><svg class="ability-shield" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2 22 6v8c0 5-6 10-10 12C8 24 2 19 2 14V6Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><div><p class="micro">DEFENSIVE</p><h4 id="defense-name">Reflect Shield</h4><p id="defense-description">Return bolts and rockets for three seconds. Missiles and beams can still get through.</p></div></div><fieldset class="skin-picker"><legend>Make it yours <span>Cosmetic skins</span></legend><div><button type="button" data-skin="stock" aria-pressed="true">Stock</button><button type="button" data-skin="veteran" aria-pressed="false">Veteran</button><button type="button" data-skin="elite" aria-pressed="false">Elite</button><button type="button" data-skin="prestige" aria-pressed="false">Prestige</button></div></fieldset><p class="micro skin-note">SAME HULL. YOUR SIGNATURE.</p></div>
+            </div>
+        </section>
+
+        <section class="pilots-section" id="pilots" aria-labelledby="pilots-title"><div class="section-shell"><div class="section-heading"><div><p class="eyebrow">02 / THE PERSON IN THE COCKPIT</p><h2 id="pilots-title">YOUR SHIP. <br><span class="muted">THEIR EDGE.</span></h2></div><p>Four pilots. Four useful advantages. <br>Pair any pilot with any ship. <br><span class="subtle">All four are available from the start.</span></p></div><div class="pilot-grid"><article class="pilot-card amber"><div class="pilot-portrait"><span class="pilot-number">P / 01</span><img src="assets/pilot-nova.webp" alt="Nova, Ace Racer" width="512" height="512" loading="lazy"></div><div class="pilot-copy"><p class="micro">Ace Racer</p><h3>Nova</h3><p>For pilots who live one turn ahead.</p><span class="pilot-perk">+5% speed &amp; thrust</span></div></article>
+<article class="pilot-card blue"><div class="pilot-portrait"><span class="pilot-number">P / 02</span><img src="assets/pilot-rhea.webp" alt="Rhea, Veteran Defender" width="512" height="512" loading="lazy"></div><div class="pilot-copy"><p class="micro">Veteran Defender</p><h3>Rhea</h3><p>Stay in the fight. Hold your ground.</p><span class="pilot-perk">+8% maximum hull</span></div></article>
+<article class="pilot-card violet"><div class="pilot-portrait"><span class="pilot-number">P / 03</span><img src="assets/pilot-iris.webp" alt="Iris, Systems Engineer" width="512" height="512" loading="lazy"></div><div class="pilot-copy"><p class="micro">Systems Engineer</p><h3>Iris</h3><p>Keep your next ability within reach.</p><span class="pilot-perk">+10% energy regeneration</span></div></article>
+<article class="pilot-card red"><div class="pilot-portrait"><span class="pilot-number">P / 04</span><img src="assets/pilot-vera.webp" alt="Vera, Gunnery Specialist" width="512" height="512" loading="lazy"></div><div class="pilot-copy"><p class="micro">Gunnery Specialist</p><h3>Vera</h3><p>Make every opening count.</p><span class="pilot-perk">+5% primary weapon damage</span></div></article></div><p class="pilot-footnote">Daily races and time trials use a standard crew to keep the starting line fair.</p></div></section>
+
+        <section id="campaign" class="campaign section-shell" aria-labelledby="campaign-title"><div class="section-heading"><div><p class="eyebrow">03 / BEYOND THE ARENA</p><h2 id="campaign-title">GO IN ALONE. <br><span class="muted">COME BACK STRONGER.</span></h2></div><p>A six-mission solo campaign through caverns, <br>derelicts, and an alien hive. Find supplies, <br>protect your allies, and make it back to dock.</p></div><div class="campaign-layout"><div class="campaign-visual"><img src="assets/campaign.webp" alt="Guardian combat inside the alien hive campaign mission" width="1280" height="720" loading="lazy"><div class="campaign-image-caption"><span class="eyebrow">SINGLE-PLAYER CAMPAIGN</span><h3>Every sortie <br>has a way home.</h3><p>Explore. Adapt. Extract.</p></div><span class="capture-label">IN-GAME CAPTURE</span></div><div class="mission-list" aria-label="Campaign missions"><details class="mission"><summary><span class="mission-number">01</span><span>First Contact<small>Checkpoint cavern</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Clear the patrols. Find your way back to dock.</p></details>
+<details class="mission"><summary><span class="mission-number">02</span><span>Breaking In<small>Derelict</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Break through enemy patrols and bring down a guardian.</p></details>
+<details class="mission"><summary><span class="mission-number">03</span><span>Relay Run<small>Crystal caves</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Activate three relays and defend them from responders.</p></details>
+<details class="mission"><summary><span class="mission-number">04</span><span>Sealed Vault<small>Mining refinery</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Crack the core defenses. Claim an armory module.</p></details>
+<details class="mission"><summary><span class="mission-number">05</span><span>Convoy Home<small>Rubble tunnels</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Protect a hauler through ambushes and deliver repair cargo.</p></details>
+<details class="mission"><summary><span class="mission-number">06</span><span>Reactor Meltdown<small>Alien hive</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Defeat the guardian, breach the escape locks, and get out.</p></details></div></div><div class="difficulty-panel"><div><p class="eyebrow">SET YOUR CHALLENGE</p><h3>Five levels. Your pace.</h3></div><div class="difficulty-controls"><div class="difficulty-buttons" role="group" aria-label="Preview campaign difficulty"><button type="button" data-difficulty="0" aria-pressed="true">Scout</button><button type="button" data-difficulty="1" aria-pressed="false">Vanguard</button><button type="button" data-difficulty="2" aria-pressed="false">Veteran</button><button type="button" data-difficulty="3" aria-pressed="false">Elite</button><button type="button" data-difficulty="4" aria-pressed="false">Legend</button></div><p id="difficulty-description" aria-live="polite">Scout — the original campaign balance. Your starting point for learning the routes and finding your rhythm.</p></div></div></section>
+
+        <section id="gameplay" class="reel section-shell" aria-labelledby="reel-title">
+            <p class="eyebrow">04 / IN THE ARENA</p>
+            <h2 id="reel-title">THIS IS HOW IT FEELS.</h2>
+            <p class="reel-intro">Real matches, captured on a phone. Pick a clip and watch momentum, weapons, and split-second decisions collide.</p>
 
             <div class="reel-stage" role="tabpanel" id="reel-panel" aria-labelledby="reel-tab-1">
                 <div class="reel-frame">
-                    <img class="reel-poster" alt="" width="1170" height="540" decoding="async" draggable="false">
+                    <img class="reel-poster" src="gameplay-1-poster-v1.jpg" alt="Starsunder gameplay in the Nebula Rift arena" width="1170" height="540" decoding="async" draggable="false">
                     <video class="reel-video is-front" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
                     <video class="reel-video" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
                 </div>
@@ -125,108 +156,13 @@
                     <span class="reel-tab-title">Asteroid Impact</span>
                 </button>
             </div>
+            <div class="arena-guide"><div class="arena-intro"><p class="eyebrow">7 ARENAS / 5 MODES</p><h3>Find your <br>battlefield.</h3></div><dl class="mode-list"><div><dt>Arena combat</dt><dd>Asteroid Impact · Labyrinth · Nebula Rift</dd></div><div><dt>Boss Assault</dt><dd>Team up to take down a boss.</dd></div><div><dt>Crystal Field</dt><dd>Collect shards. Keep control of the field.</dd></div><div><dt>Race Circuit</dt><dd>Armed racing. Every corner counts.</dd></div><div><dt>Earth Defence</dt><dd>Protect the planet from raiders and rocks.</dd></div></dl></div>
         </section>
 
-        <section id="about" class="about">
-            <h2>About the Game</h2>
-            <p>Starsunder is a 2D top-down multiplayer spaceship arena game built in Unity 6 with Quantum. Battle 2–8 players in an inertia-based arena, master unique ship archetypes, and unleash special abilities to dominate the match. Initially available on mobile, starting with Google Play, with Apple App Store support coming soon.</p>
-        </section>
-
-        <section id="features" class="features">
-            <h2>Game Features</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">⚔️</div>
-                    <h3>PvP Combat</h3>
-                    <p>Real-time battles against players worldwide with tactical depth.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🛸</div>
-                    <h3>Multiple Vessels</h3>
-                    <p>Choose from diverse spacecraft with unique abilities and stats.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🌌</div>
-                    <h3>Dynamic Arenas</h3>
-                    <p>Battle across varied space environments with interactive elements.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🏆</div>
-                    <h3>Ranked Leagues</h3>
-                    <p>Climb the ranks and prove your dominance in competitive play.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📈</div>
-                    <h3>Progression System</h3>
-                    <p>Unlock upgrades, customizations, and new content as you advance.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎮</div>
-                    <h3>Mobile Combat</h3>
-                    <p>Play anywhere with touch-friendly controls built for mobile.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="competitive" class="competitive">
-            <h2>Tournaments &amp; Ladder</h2>
-            <p class="competitive-intro">Organized competition is on its way. Here is what we are building for Starsunder pilots.</p>
-            <div class="competitive-grid">
-                <div class="competitive-card">
-                    <div class="feature-icon">🏟️</div>
-                    <span class="coming-soon">Coming soon</span>
-                    <h3>Tournaments</h3>
-                    <p>Bracketed events with scheduled rounds and seeded matchups against the best pilots.</p>
-                </div>
-                <div class="competitive-card">
-                    <div class="feature-icon">🥇</div>
-                    <span class="coming-soon">Coming soon</span>
-                    <h3>Ladder</h3>
-                    <p>A ranked ladder where every win moves you up. Climb, defend your spot, and finish the season on top.</p>
-                </div>
-                <div class="competitive-card">
-                    <div class="feature-icon">🎬</div>
-                    <span class="coming-soon">Coming soon</span>
-                    <h3>Finals Replays</h3>
-                    <p>Replays of the final matches from every tournament, viewable right here on the site.</p>
-                </div>
-            </div>
-            <p class="competitive-note">Tournament announcements, schedules, and brackets will be posted in our Discord server. Join to keep an eye on the details as they are revealed.</p>
-            <a class="btn btn-secondary btn-discord" href="https://discord.gg/XwTTWFSf8B" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-discord" aria-hidden="true"></i>
-                Join the Discord
-            </a>
-        </section>
-
-        <footer>
-            <p>&copy; 2026 Starsunder. All rights reserved.</p>
-            <div class="social-links">
-                <a href="https://x.com/starsunder_game" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Visit Starsunder on X">
-                    <i class="fa-brands fa-x-twitter"></i>
-                </a>
-                <a href="https://discord.gg/XwTTWFSf8B" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Join the Starsunder Discord server">
-                    <i class="fa-brands fa-discord"></i>
-                </a>
-                <a href="https://www.tiktok.com/@starsunder_game" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Visit Starsunder on TikTok">
-                    <i class="fa-brands fa-tiktok"></i>
-                </a>
-                <a href="https://www.youtube.com/@Starsunder_Game" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Visit Starsunder on YouTube">
-                    <i class="fa-brands fa-youtube"></i>
-                </a>
-                <a href="https://www.instagram.com/starsunder_game" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Visit Starsunder on Instagram">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
-            </div>
-            <p>
-                <a href="privacy.html">Privacy Policy</a>
-                <span class="footer-sep">|</span>
-                <a href="delete-account.html">Delete Account</a>
-            </p>
-            <p class="site-version">Site version: 41</p>
-            <p>Built with Unity 6 and Quantum. Available on mobile, starting with Google Play.</p>
-        </footer>
-    </div>
-
-    <script src="script.js?v=41"></script>
+        <section id="play" class="play-section" aria-labelledby="play-title"><div class="section-shell"><div class="play-heading"><p class="eyebrow"><span class="status-dot"></span> YOUR NEXT SORTIE STARTS HERE</p><h2 id="play-title">TAKE THE <br><span>CONTROLS.</span></h2><p>Starsunder is in active development. <br>Join the playtest. Fly a few rounds. Help shape what comes next.</p></div><div class="platform-grid"><article class="platform-card"><p class="micro">01 / PC</p><h3>Play on Steam.</h3><p>Visit the Steam page and request access to the Starsunder Playtest.</p><a class="button button-primary" href="https://store.steampowered.com/app/5506880/Starsunder/" target="_blank" rel="noopener noreferrer">Get Steam playtest access <span aria-hidden="true">↗</span></a></article><article class="platform-card"><p class="micro">02 / ANDROID</p><h3>Your cockpit. Anywhere.</h3><p>Join the tester group, then opt in to closed testing on Google Play using the same Google account.</p><div class="android-links"><a href="https://groups.google.com/g/starsunder-beta-pilots" target="_blank" rel="noopener noreferrer"><span>1</span> Join the tester group ↗</a><a href="https://play.google.com/apps/testing/com.starsunderstudio.starsunder" target="_blank" rel="noopener noreferrer"><span>2</span> Get it on Google Play ↗</a></div></article></div><div class="community-line"><div><strong>Good pilots don't fly in silence.</strong><p>Share feedback, find other pilots, and follow development.</p></div><a class="text-link" href="https://discord.gg/XwTTWFSf8B" target="_blank" rel="noopener noreferrer">Join our Discord <span aria-hidden="true">↗</span></a></div></div></section>
+    </main>
+    <footer class="site-footer section-shell"><a class="wordmark" href="#top">STARSUNDER<span class="wordmark-dot">.</span></a><div class="footer-links"><a href="https://starsunderstudio.com/" target="_blank" rel="noopener noreferrer">Starsunder Studio ↗</a><a href="https://x.com/starsunder_game" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.youtube.com/@Starsunder_Game" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.tiktok.com/@starsunder_game" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://www.instagram.com/starsunder_game" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div><div class="footer-bottom"><p>© 2026 Starsunder Studio</p><div><a href="privacy.html">Privacy</a><a href="delete-account.html">Delete account</a><span class="site-version">Site version: 42</span></div></div></footer>
+    <script src="script.js?v=42" defer></script>
+    <script src="reel.js?v=42" defer></script>
 </body>
 </html>
