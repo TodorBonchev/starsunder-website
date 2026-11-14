@@ -1,0 +1,200 @@
+/* Web counterpart of MenuButtonStyler / MenuControls: a chamfered face on a dark base.
+   Keep this separate from page layout so every action shares the same interaction states. */
+.menu-key {
+    --key-cut:10px;
+    --key-top:#202f49;
+    --key-bottom:#0e1625;
+    --key-stroke:#6ba8db6b;
+    --key-base:#090e18;
+    --key-label:#ebf5ff;
+    --key-shape:polygon(var(--key-cut) 0,calc(100% - var(--key-cut)) 0,100% var(--key-cut),100% calc(100% - var(--key-cut)),calc(100% - var(--key-cut)) 100%,var(--key-cut) 100%,0 calc(100% - var(--key-cut)),0 var(--key-cut));
+    position:relative;
+    isolation:isolate;
+    clip-path:var(--key-shape);
+}
+/* Specificity covers the old per-control paint without changing their layout. */
+:is(.button,.text-link,.site-header nav a,.ship-tab,.skin-picker button,.difficulty-buttons button,.menu-toggle).menu-key {
+    border:0;
+    border-radius:0;
+    background:var(--key-base);
+    color:var(--key-label);
+    font-family:var(--display);
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.035em;
+    text-shadow:0 1px 2px #0009;
+    box-shadow:none;
+    transition:transform .08s,filter .08s;
+}
+.menu-key::before,.menu-key::after {
+    content:'';
+    position:absolute;
+    pointer-events:none;
+    clip-path:var(--key-shape);
+}
+.menu-key::before {
+    inset:0 0 4px;
+    z-index:-2;
+    background:var(--key-stroke);
+}
+.menu-key::after {
+    inset:2px 2px 6px;
+    z-index:-1;
+    background:linear-gradient(var(--key-top),var(--key-bottom));
+    box-shadow:inset 0 1px #d3f2ff15;
+}
+.menu-key.button-primary {
+    --key-cut:12px;
+    --key-top:#49c8ee;
+    --key-bottom:#095273;
+    --key-base:#053d57;
+    --key-stroke:#bff7ffd9;
+    --key-label:#020e16;
+}
+:is(.button,.ship-tab,.skin-picker button,.difficulty-buttons button).menu-key:is(.button-primary,[aria-pressed=true],[aria-selected=true]) {
+    text-shadow:none;
+}
+.menu-key.button-primary::after {
+    box-shadow:inset 0 1px #d3faff99,inset 0 0 14px #49c8ee33;
+}
+.menu-key:is(.ship-tab,[data-skin],[data-difficulty]) {
+    --key-top:#131b2a;
+    --key-bottom:#060a12;
+    --key-label:#a3bad9;
+    --key-stroke:#6b9ecc47;
+}
+.menu-key:is([aria-selected=true],[aria-pressed=true]) {
+    --key-top:#99ebff;
+    --key-bottom:#0e678b;
+    --key-stroke:#c7f7ffd9;
+    --key-base:#053d57;
+    --key-label:#040e16;
+    text-shadow:none;
+}
+.menu-key[aria-selected=true] .ship-tab-number {
+    color:#164b65;
+}
+.menu-key:hover {
+    --key-stroke:#99ebff;
+    transform:none;
+}
+:is(.button,.text-link,.site-header nav a,.ship-tab,.skin-picker button,.difficulty-buttons button,.menu-toggle).menu-key:focus-visible {
+    --key-stroke:#99ebff;
+    outline:2px solid var(--key-label);
+    outline-offset:-5px;
+}
+:is(.button,.text-link,.site-header nav a,.ship-tab,.skin-picker button,.difficulty-buttons button,.menu-toggle).menu-key:active {
+    transform:translateY(2px) scale(.98);
+    filter:brightness(.9);
+}
+.menu-key:active::before {
+    inset-block-end:1px;
+}
+.menu-key:active::after {
+    inset-block-end:3px;
+}
+.menu-key:disabled {
+    opacity:.4;
+    cursor:default;
+}
+.button.menu-key,.text-link.menu-key {
+    min-height:56px;
+    padding:13px 24px 17px;
+    font-size:18px;
+    gap:20px;
+}
+.text-link.menu-key .play-icon {
+    border:0;
+    width:18px;
+    height:auto;
+    color:var(--cyan);
+}
+.site-header nav {
+    gap:8px;
+}
+.site-header nav a.menu-key {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:9px 16px 13px;
+    font-size:15px;
+}
+.ship-tabs {
+    gap:6px;
+    border:0;
+    padding-bottom:6px;
+}
+.ship-tab.menu-key {
+    font-size:16px;
+    padding-bottom:21px;
+}
+.ship-panel {
+    border-top:1px solid var(--line);
+}
+.skin-picker button.menu-key,.difficulty-buttons button.menu-key {
+    --key-cut:7px;
+    min-height:44px;
+    padding:7px 6px 11px;
+    font-size:15px;
+}
+.menu-toggle.menu-key {
+    --key-cut:7px;
+    height:44px;
+    padding-bottom:4px;
+}
+/* Media controls keep their large transparent hit area, with menu-styled visible keys. */
+.reel-toggle-glyph {
+    border-radius:4px;
+    color:#020e16;
+    border:2px solid #bff7ffd9;
+    background:linear-gradient(#49c8ee,#095273);
+    box-shadow:0 4px #053d57,0 0 22px #49c8ee33;
+}
+.reel-expand,.reel-toggle-chip {
+    color:var(--cyan);
+    border:1px solid #6ba8db6b;
+    background:linear-gradient(#202f49,#0e1625);
+    box-shadow:0 3px #090e18;
+}
+@media(max-width:1100px) {
+    .site-header nav a.menu-key {
+        padding-inline:11px;
+        font-size:14px;
+    }
+}
+@media(max-width:800px) {
+    .site-header nav {
+        gap:8px;
+    }
+    .site-header nav>a.menu-key {
+        width:calc(50% - 4px);
+        font-size:17px;
+    }
+    .site-header nav>.nav-cta.menu-key {
+        width:100%;
+    }
+    .ship-tab.menu-key {
+        font-size:14px;
+    }
+    .button.menu-key,.text-link.menu-key {
+        font-size:17px;
+        padding-inline:20px;
+    }
+}
+@media(max-width:400px) {
+    .skin-picker button.menu-key {
+        font-size:12px;
+        padding-inline:4px;
+    }
+    .ship-tab.menu-key {
+        font-size:11px;
+    }
+    .difficulty-buttons button.menu-key {
+        font-size:13px;
+    }
+    .difficulty-buttons {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
