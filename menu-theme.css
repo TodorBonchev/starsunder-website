@@ -103,6 +103,47 @@
     font-size:18px;
     gap:20px;
 }
+/* Google Play key: the store's own dark badge look, the Play mark in its four colours. */
+.menu-key.store-key {
+    --key-top:#161d2b;
+    --key-bottom:#04060b;
+    --key-base:#010204;
+    --key-stroke:#d8e4f299;
+    --key-label:#ffffff;
+}
+.button.menu-key.store-key {
+    gap:14px;
+    padding:11px 24px 15px 20px;
+    text-transform:none;
+    letter-spacing:0;
+}
+.store-key-icon {
+    width:30px;
+    height:30px;
+    flex:none;
+}
+.button .store-key-text {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    font-size:inherit;
+    line-height:1;
+}
+.store-key-text small {
+    font-family:var(--readout);
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:#c9d6e8;
+}
+.store-key-text strong {
+    margin-top:3px;
+    font-family:var(--display);
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:.01em;
+}
 .text-link.menu-key .play-icon {
     border:0;
     width:18px;

@@ -1152,29 +1152,6 @@ h2 {
 .platform-card>.button {
     margin-top:auto;
 }
-.android-links {
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    font-size:13px;
-}
-.android-links a {
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-.android-links a:hover {
-    color:var(--accent);
-}
-.android-links span {
-    display:inline-grid;
-    place-items:center;
-    width:23px;
-    height:23px;
-    border:1px solid #636185;
-    color:var(--accent);
-    font-size:10px;
-}
 .community-line {
     margin-top:50px;
     display:flex;
