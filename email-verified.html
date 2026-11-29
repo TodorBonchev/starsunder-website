@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c081b">
+    <meta name="description" content="Your Starsunder email is verified. Your account is active and you can log in to the game.">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;600;700&display=swap">
+    <link rel="icon" type="image/png" href="starsunder-logo-500.png">
+    <link rel="apple-touch-icon" href="starsunder-logo-500.png">
+    <title>Email Verified - Starsunder</title>
+    <link rel="stylesheet" href="style.css?v=47">
+    <link rel="stylesheet" href="menu-theme.css?v=47">
+    <script>
+        // PlayFab appends the spent verification token to this URL; keep it out of the address bar.
+        if (window.location.search && window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname);
+        }
+    </script>
+    <style>
+        .verify {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 72px 20px 48px;
+        }
+        .verify .back-link {
+            display: inline-block;
+            margin-bottom: 36px;
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .verify-card {
+            position: relative;
+            padding: 36px 32px 32px;
+            background: linear-gradient(#17112bee, #0c081bee);
+            border: 1px solid var(--line);
+            clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+        }
+        .verify-card .eyebrow {
+            font-family: var(--readout);
+            font-size: 12px;
+            letter-spacing: .16em;
+            margin-bottom: 18px;
+        }
+        .verify-card h1 {
+            font-family: var(--display);
+            font-size: clamp(2rem, 6vw, 3rem);
+            line-height: 1.1;
+            letter-spacing: .02em;
+            text-transform: uppercase;
+            margin: 0 0 16px;
+        }
+        .verify-card h1 span {
+            color: var(--accent);
+        }
+        .verify-card p,
+        .verify-card li {
+            color: rgba(224, 224, 255, 0.85);
+            line-height: 1.7;
+        }
+        .verify-card .lead {
+            font-size: 1.1rem;
+            margin: 0 0 28px;
+        }
+        .verify-card h2 {
+            font-family: var(--display);
+            font-size: 1.1rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin: 0 0 12px;
+        }
+        .verify-card ol {
+            padding-left: 22px;
+            margin: 0 0 32px;
+        }
+        .verify-card li {
+            margin-bottom: 10px;
+        }
+        .key-name {
+            font-family: var(--display);
+            font-weight: 600;
+            letter-spacing: .04em;
+            color: var(--cyan);
+            white-space: nowrap;
+        }
+        .verify-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        @media (max-width: 520px) {
+            .verify {
+                padding-top: 48px;
+            }
+            .verify-card {
+                padding: 28px 20px 24px;
+            }
+            .verify-actions .button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <main class="verify">
+            <a class="back-link" href="/">&larr; Back to Starsunder</a>
+            <section class="verify-card" aria-labelledby="verify-title">
+                <p class="eyebrow"><span class="status-dot"></span>ACCOUNT ACTIVE</p>
+                <h1 id="verify-title">Email <span>verified.</span></h1>
+                <p class="lead">Your Starsunder account is active. You can now log in to the game.</p>
+
+                <h2>Log in</h2>
+                <ol>
+                    <li>Open Starsunder and go to <span class="key-name">ACCOUNT</span>, then <span class="key-name">LOG IN</span>.</li>
+                    <li>Enter the email and password you registered with and press <span class="key-name">LOGIN</span>.</li>
+                    <li>First time in? Choose your pilot handle, the name other players see, and press <span class="key-name">SAVE HANDLE</span>.</li>
+                </ol>
+
+                <div class="verify-actions">
+                    <a class="button button-primary menu-key" href="/">Visit starsunder.net</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Starsunder. All rights reserved.</p>
+            <p><a href="privacy.html">Privacy</a></p>
+            <p class="site-version">Site version: 47</p>
+        </footer>
+    </div>
+</body>
+</html>
