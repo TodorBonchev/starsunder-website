@@ -58,11 +58,11 @@ function initFleet() {
 
 function initDifficultyPreview() {
     const copy = [
-        'Scout — the original campaign balance. Your starting point for learning the routes and finding your rhythm.',
-        'Vanguard — a step up from Scout. Revisit familiar routes with tougher opposition.',
-        'Veteran — take your experience back into all six missions for a stronger challenge.',
-        'Elite — demanding encounters for pilots who know their ship, their route, and when to use each ability.',
-        'Legend — the highest campaign difficulty. Bring everything you have learned.',
+        'Scout — the gentlest tier, though no longer an easy one. Learn the routes, the ambushes and the guardians here.',
+        'Vanguard — enemies and guardians carry more hull and hit harder, and the Smelter deploys two turrets at a time.',
+        'Veteran — tougher again, and auto-repair stops lower. For pilots who know all six missions.',
+        'Elite — no life back at the objective, an 8-second respawn, and the biggest ambushes and reinforcement waves.',
+        'Legend — the hardest campaign there is: a 10-second respawn, the lowest auto-repair, and everything Elite brings, harder.',
     ];
     const buttons = [...document.querySelectorAll('[data-difficulty]')];
     buttons.forEach((button, i) => button.addEventListener('click', () => {
