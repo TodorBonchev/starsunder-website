@@ -910,6 +910,7 @@ h2 {
     height:100%;
     position:absolute;
     object-fit:cover;
+    object-position:45% 50%;
     opacity:.85;
 }
 .campaign-visual::after {

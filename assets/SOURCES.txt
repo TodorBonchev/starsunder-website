@@ -27,4 +27,4 @@ C:\dev\starsunder\Assets\Resources\Sprites\pilots\nova.png -> assets\pilot-nova.
 C:\dev\starsunder\Assets\Resources\Sprites\pilots\rhea.png -> assets\pilot-rhea.webp
 C:\dev\starsunder\Assets\Resources\Sprites\pilots\iris.png -> assets\pilot-iris.webp
 C:\dev\starsunder\Assets\Resources\Sprites\pilots\vera.png -> assets\pilot-vera.webp
-C:\dev\starsunder\TestResults\UnityUpgrade20261112\FinalStandalone\LegendM6\attempt-01\mission-6\mission-6\02-guardian-warning.png -> assets/campaign.webp
+C:\dev\starsunder\TestResults\WebsiteCapture162\m6-d0-015830\mission-6\x-p84.png -> assets/campaign-scoria.webp (1.62 standalone campaign-probe player, Reactor Meltdown on Scout, 1920x1080 scaled to 1280x720)
