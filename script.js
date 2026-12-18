@@ -3,12 +3,12 @@
 // Source: the game's ShipAbilityRules, ShipSkillGuideText and ShipSkinCatalog.
 // These controls preview art and equipment; they never change a player's account.
 const fleet = [
-    {key:'striker',name:'Striker',role:'Close-range assault',description:'Close the gap with a plasma-charged dash. Turn incoming fire back on the ships that thought they had you.',offense:['Plasma Ram','Aim a damaging dash and drive straight into your target.'],defense:['Reflect Shield','Return bolts and rockets for three seconds. Missiles and beams can still get through.'],skins:['Stock','Sunburst','Frostfire','Solar Crown']},
-    {key:'cruiser',name:'Cruiser',role:'Battlefield control',description:'Punish enemies that group together, then make yourself some room. The Cruiser turns crowded space into your advantage.',offense:['Chain Lightning','Strike along your aim and chain lightning across up to three enemies.'],defense:['Repulsor Nova','A moving field pushes enemy ships and deflects projectiles for 3.5 seconds. Walls block its reach.'],skins:['Stock','Blue Shift','Ion Storm','Sky Sovereign']},
-    {key:'interceptor',name:'Interceptor',role:'Precision beam fighter',description:'Read the lane. Place your beam. Let defensive drones buy the time you need for the next precise shot.',offense:['Power Laser','Place a piercing beam that holds its firing line for three seconds.'],defense:['Guardian Drones','Two protective drones intercept two projectiles each. They guard you; they do not fire.'],skins:['Stock','Acid Rush','Arctic Jade','Astral Bloom']},
-    {key:'machinegunner',name:'Machinegunner',role:'Rocket assault',description:'Fill the lane with rockets and press the attack. A layer of sacrificial armor gives you room to commit.',offense:['Rocket Salvo','Unleash 60 rockets along your aim in a 0.75-second barrage.'],defense:['Ablative Armor','Absorb up to 40 damage with a protective layer that lasts up to six seconds.'],skins:['Stock','Redline','Plasma Forge','Phoenix']},
-    {key:'yf23',name:'YF-23',role:'Ambush & repositioning',description:'Change the angle before they can react. Warp into striking distance, then cloak your escape.',offense:['Warp Strike','Warp toward your aim and blast nearby enemies when you arrive.'],defense:['Stealth Veil','Cloak yourself for three seconds of protection from enemy attacks.'],skins:['Stock','Neon Rose','Prism Veil','Celestial Rose']},
-    {key:'hunter',name:'Hunter',role:'Guided fire & support',description:'Keep pressure on your target with a guided missile. Deploy a beacon to give nearby allies a place to hold.',offense:['Homing Missile','Launch a guided missile toward your aim.'],defense:['Aegis Beacon','Deploy a destructible field with a shared 80-damage protection pool for nearby allies in clear sight.'],skins:['Stock','Violet Ace','Glacier','Aurora Regent']},
+    {key:'striker',name:'Striker',role:'Close-range assault',description:'Close the gap with a plasma-charged dash. Turn incoming fire back on the ships that thought they had you.',offense:['Plasma Ram','Aim a damaging dash and drive straight into your target.'],defense:['Reflect Shield','Return bolts and rockets for 2.75 seconds. Missiles and beams can still get through.'],skins:['Stock','Sundash','Sun Dog','Helios']},
+    {key:'cruiser',name:'Cruiser',role:'Battlefield control',description:'Punish enemies that group together, then make yourself some room. The Cruiser turns crowded space into your advantage.',offense:['Chain Lightning','Strike along your aim and chain lightning across up to three enemies.'],defense:['Repulsor Nova','For 3.5 seconds, repel ships and shots in a 120° arc ahead of you. Walls block the field.'],skins:['Stock','Tidal','Icebreaker','High Tide']},
+    {key:'interceptor',name:'Interceptor',role:'Precision beam fighter',description:'Read the lane. Place your beam. Let defensive drones buy the time you need for the next precise shot.',offense:['Power Laser','Place a piercing beam that holds its firing line for three seconds.'],defense:['Guardian Drones','Two drones intercept incoming shots with 20 HP each. Beams pass through.'],skins:['Stock','Grasshopper','Malachite','Canopy']},
+    {key:'machinegunner',name:'Machinegunner',role:'Rocket assault',description:'Fill the lane with rockets and press the attack. A layer of sacrificial armor gives you room to commit.',offense:['Rocket Salvo','Unleash 60 rockets along your aim in a 0.75-second barrage.'],defense:['Ablative Armor','Absorb up to 40 damage with a protective layer that lasts up to six seconds.'],skins:['Stock','Hot Rod','Afterburn','Firebird']},
+    {key:'yf23',name:'YF-23',role:'Ambush & repositioning',description:'Change the angle before they can react. Warp into striking distance, then cloak your escape.',offense:['Warp Strike','Warp toward your aim and blast nearby enemies when you arrive.'],defense:['Stealth Veil','Cloak yourself for three seconds of protection from enemy attacks.'],skins:['Stock','Pop Rocket','Prism','Rose Royale']},
+    {key:'hunter',name:'Hunter',role:'Guided fire & support',description:'Keep pressure on your target with a guided missile. Deploy a beacon to give nearby allies a place to hold.',offense:['Homing Missile','Launch a guided missile toward your aim.'],defense:['Aegis Beacon','Deploy a destructible field with a shared 80-damage protection pool for nearby allies in clear sight.'],skins:['Stock','Nightjar','Ion Wing','Starweaver']},
 ];
 
 function initFleet() {
@@ -56,13 +56,48 @@ function initFleet() {
     skins.forEach((button, i) => button.addEventListener('click', () => { selectedSkin = i; renderSkin(); }));
 }
 
+// ScoriaDailyChallenge in the 1.66 client changes the mission at midnight UTC.
+// The first mission always lends a Striker. Other missions rotate hulls each cycle.
+function scoriaDaily(now) {
+    const courses = [
+        ['First Contact', 85], ['Breaking In', 150], ['Relay Run', 180],
+        ['Sealed Vault', 160], ['Convoy Home', 100], ['Reactor Meltdown', 315],
+    ];
+    const day = Math.floor((now - Date.UTC(2026, 11, 16)) / 86400000);
+    const mission = ((day % courses.length) + courses.length) % courses.length;
+    const cycle = Math.floor(day / courses.length);
+    const index = mission === 0 ? 0 : ((cycle + mission) % fleet.length + fleet.length) % fleet.length;
+    const [title, seconds] = courses[mission];
+    const gold = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    return { title, ship: fleet[index], gold };
+}
+
+function initDaily() {
+    const image = document.getElementById('daily-ship');
+    if (!image) return;
+    let timer;
+    function refresh() {
+        clearTimeout(timer);
+        if (document.hidden) return;
+        const now = new Date();
+        const {title, ship, gold} = scoriaDaily(now);
+        const date = now.toLocaleDateString('en-GB', {day:'numeric', month:'short', timeZone:'UTC'});
+        image.src = 'assets/' + ship.key + '-stock.webp';
+        document.getElementById('daily-date').textContent = 'Today / ' + date + ' UTC';
+        document.getElementById('daily-mission').textContent = title;
+        document.getElementById('daily-target').textContent = ship.name + ' · Gold time ' + gold;
+        const midnight = now.setUTCHours(24, 0, 0, 0);
+        timer = setTimeout(refresh, midnight - Date.now());
+    }
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
+}
+
 function initDifficultyPreview() {
     const copy = [
-        'Scout — the gentlest tier, though no longer an easy one. Learn the routes, the ambushes and the guardians here.',
-        'Vanguard — enemies and guardians carry more hull and hit harder, and the Smelter deploys two turrets at a time.',
-        'Veteran — tougher again, and auto-repair stops lower. For pilots who know all six missions.',
-        'Elite — no life back at the objective, an 8-second respawn, and the biggest ambushes and reinforcement waves.',
-        'Legend — the hardest campaign there is: a 10-second respawn, the lowest auto-repair, and everything Elite brings, harder.',
+        "Scout — Learn the routes and watch for openings. Start with three lives and earn one back at the objective.",
+        'Veteran — Guardians attack faster, patrols keep up the pressure and auto-repair stops sooner.',
+        'Legend — Clear all six missions on Scout or all six on Veteran to unlock. No bonus lives and a 10-second respawn.',
     ];
     const buttons = [...document.querySelectorAll('[data-difficulty]')];
     buttons.forEach((button, i) => button.addEventListener('click', () => {
@@ -91,3 +126,4 @@ function initNavigation() {
 initFleet();
 initDifficultyPreview();
 initNavigation();
+initDaily();

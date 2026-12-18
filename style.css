@@ -348,7 +348,7 @@ h2 {
     z-index:2;
     filter:drop-shadow(0 12px 20px #0009) drop-shadow(0 0 35px #ec71ab22);
 }
-/* Solar Crown's golden arcs and star ornaments travel with the hero hull. */
+/* Helios’ golden arcs and star ornaments travel with the hero hull. */
 .hero-crown {
     position:absolute;
     inset:2%;
@@ -496,6 +496,112 @@ h2 {
     margin-left:30px;
     color:var(--accent);
     font-size:23px;
+}
+/* The daily briefing uses the same ember texture and loaner as Scoria. */
+.release-link {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    margin-top:-12px;
+}
+.release-link span:last-child {
+    margin-left:12px;
+    font-size:17px;
+}
+.release-link:hover {
+    color:var(--cyan);
+}
+.update {
+    background:linear-gradient(115deg,#161029,#100c20 70%);
+    border-bottom:1px solid var(--line);
+}
+.update-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:clamp(36px,6vw,90px);
+    padding-block:clamp(44px,6vw,82px);
+}
+.update-copy .eyebrow {
+    color:#ffb376;
+    margin-bottom:14px;
+}
+.update-copy p:not(.eyebrow) {
+    color:var(--muted);
+    max-width:54ch;
+    margin-top:17px;
+}
+.update-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:24px;
+}
+.daily {
+    margin:0;
+    min-width:0;
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    text-align:center;
+    border:1px solid #73506c;
+    background:radial-gradient(ellipse at 50% 75%,#c54635aa,transparent 71%),
+        radial-gradient(#ecebff88 .7px,transparent 1px) 0 0 / 61px 91px,
+        radial-gradient(#a2e3ff66 .5px,transparent 1px) 0 0 / 37px 43px,
+        #0d0a1e;
+}
+.daily::before {
+    content:'';
+    position:absolute;
+    inset:41% auto auto 50%;
+    transform:translateX(-50%);
+    width:max(142%,600px);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:linear-gradient(#1b091100 0%,#130816d9 16%,#10091c 32%),
+        url('assets/scoria-ember.webp') top center / 100% auto no-repeat;
+    border-top:2px solid #ffd1a0;
+    box-shadow:inset 0 5px 16px #ff8d38b3,0 -2px 6px #ffab4a,0 -9px 45px #f9602180;
+    z-index:-1;
+}
+.daily-orbit {
+    position:relative;
+    display:grid;
+    place-items:center;
+    height:220px;
+}
+.daily-orbit::before {
+    content:'';
+    position:absolute;
+    width:200px;
+    aspect-ratio:1;
+    border-radius:50%;
+    border:1px dashed #cae4ff59;
+    box-shadow:0 0 0 13px #13102433,0 0 0 14px #ffd6b41a;
+    z-index:-1;
+}
+.daily-orbit img {
+    object-fit:contain;
+    transform:rotate(32deg);
+    filter:drop-shadow(-5px 12px 10px #050413ba);
+}
+.daily figcaption {
+    position:relative;
+    padding:12px 16px 30px;
+    background:linear-gradient(transparent,#100919bf 24%);
+    text-shadow:0 1px 5px #090411;
+}
+.daily .micro {
+    color:#ffd19f;
+}
+.daily h3 {
+    font-size:clamp(28px,3vw,42px);
+    margin-block:8px;
+    color:var(--ink);
+}
+#daily-target {
+    font:600 14px/1.6 var(--readout);
+    color:var(--cyan);
 }
 .section-heading {
     display:flex;
@@ -1040,7 +1146,7 @@ h2 {
 }
 .difficulty-controls>p {
     color:var(--muted);
-    font-size:11px;
+    font-size:14px;
     margin-top:13px;
     min-height:36px;
 }
@@ -1452,6 +1558,20 @@ h2 {
         display:block;
         margin-top:5px;
     }
+    .update-grid {
+        grid-template-columns:minmax(0,1fr);
+        gap:28px;
+    }
+    .update-actions {
+        gap:10px;
+    }
+    .update-copy p:not(.eyebrow) {
+        max-width:none;
+        font-size:15px;
+    }
+    #daily-target {
+        font-size:13px;
+    }
     .fleet,.campaign {
         padding-block:70px;
     }
@@ -1565,7 +1685,7 @@ h2 {
         min-height:43px;
     }
     .difficulty-controls>p {
-        font-size:12px;
+        font-size:13px;
         min-height:55px;
     }
     .reel {

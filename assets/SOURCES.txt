@@ -28,3 +28,4 @@ C:\dev\starsunder\Assets\Resources\Sprites\pilots\rhea.png -> assets\pilot-rhea.
 C:\dev\starsunder\Assets\Resources\Sprites\pilots\iris.png -> assets\pilot-iris.webp
 C:\dev\starsunder\Assets\Resources\Sprites\pilots\vera.png -> assets\pilot-vera.webp
 C:\dev\starsunder\TestResults\WebsiteCapture162\m6-d0-015830\mission-6\x-p84.png -> assets/campaign-scoria.webp (1.62 standalone campaign-probe player, Reactor Meltdown on Scout, 1920x1080 scaled to 1280x720)
+C:\dev\starsunder\Assets\Resources\Sprites\space\planet_ember.png -> assets/scoria-ember.webp (Scoria texture from CampaignElements.SkyPlanetOf, 1024x512)
