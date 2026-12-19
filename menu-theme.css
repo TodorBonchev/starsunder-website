@@ -168,7 +168,14 @@
 }
 .ship-tab.menu-key {
     font-size:16px;
-    padding-bottom:21px;
+    padding:12px 6px 16px;
+}
+@media(min-width:801px) and (max-width:1100px) {
+    .ship-tab.menu-key {
+        flex-direction:column;
+        gap:5px;
+        font-size:14px;
+    }
 }
 .ship-panel {
     border-top:1px solid var(--line);
@@ -216,6 +223,7 @@
         width:100%;
     }
     .ship-tab.menu-key {
+        padding:9px 6px 13px 9%;
         font-size:14px;
     }
     .button.menu-key,.text-link.menu-key {
@@ -229,7 +237,8 @@
         padding-inline:4px;
     }
     .ship-tab.menu-key {
-        font-size:11px;
+        font-size:clamp(10px,3vw,12px);
+        padding-left:6%;
     }
     .difficulty-buttons button.menu-key {
         font-size:13px;
@@ -237,5 +246,42 @@
     .difficulty-buttons {
         display:grid;
         grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
+
+/* Keep both stores side by side, with a separate full-width gameplay key on phones. */
+.hero-actions .menu-key,.update-actions .menu-key {
+    justify-content:center;
+}
+.hero-actions .menu-key {
+    padding-inline:18px;
+    gap:12px;
+}
+@media(max-width:670px), (min-width:801px) and (max-width:950px) {
+    .hero-actions,.update-actions {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .hero-actions .text-link {
+        grid-column:1/-1;
+    }
+    .hero-actions .button.menu-key,.update-actions .menu-key {
+        padding-inline:6px;
+        gap:7px;
+        font-size:clamp(13px,3.8vw,16px);
+    }
+    .hero-actions .store-key-text strong {
+        font-size:clamp(17px,5vw,20px);
+    }
+    .hero-actions .store-key-icon {
+        width:23px;
+    }
+    .hero-actions .button-primary span,.update-actions .menu-key span {
+        font-size:15px;
+    }
+}
+@media(max-width:365px) {
+    .hero-actions .button-primary span,.update-actions .menu-key span {
+        display:none;
     }
 }

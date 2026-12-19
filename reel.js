@@ -22,7 +22,7 @@ function initGameplayReel() {
     // Data Saver gets the small cut on any viewport; only desktop broadband buffers ahead.
     const useMobileCut = narrow || frugal;
     const prefetchAhead = fine && !narrow && !frugal;
-    // auto: play on arrival and chain through the five clips while on screen.
+    // auto: play on arrival and chain through the clips while on screen.
     // manual: poster plus an explicit Play, no chaining. A refused autoplay flips to manual.
     let mode = (wantsLessMotion || frugal || !canPlay) ? 'manual' : 'auto';
     if (!canPlay) stage.classList.add('no-video');
