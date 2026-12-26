@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0c081b">
+    <meta name="theme-color" content="#070b17">
     <meta name="description" content="Play Starsunder free on Steam and Google Play. Watch the Breakaway trailer, follow Nova’s signal to Scoria and explore 42 arena layouts in version 1.70.">
     <meta property="og:title" content="Starsunder 1.70 — Break Orbit">
     <meta property="og:description" content="Take the controls of a boss, chase the flag through Switchback or follow three taps home to Scoria. Watch the new trailer and play free on PC and Android.">
@@ -14,83 +14,130 @@
     <meta property="og:url" content="https://starsunder.net/">
     <meta name="twitter:card" content="summary_large_image">
     <meta property="og:type" content="website">
-    <link rel="icon" type="image/png" href="starsunder-logo-500.png">
-    <link rel="apple-touch-icon" href="starsunder-logo-500.png">
+    <link rel="icon" type="image/png" href="starsunder-logo-32.png">
+    <link rel="apple-touch-icon" href="starsunder-logo-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="assets/manta-prestige.webp?v=167">
-    <link rel="stylesheet" href="reel.css?v=54">
-    <link rel="stylesheet" href="style.css?v=54">
-    <link rel="stylesheet" href="menu-theme.css?v=54">
+    <link rel="canonical" href="https://starsunder.net/">
+    <link rel="stylesheet" href="reel.css?v=55">
+    <link rel="stylesheet" href="style.css?v=55">
+    <link rel="stylesheet" href="menu-theme.css?v=55">
+    <link rel="stylesheet" href="cinema.css?v=55">
     <title>Starsunder 1.70 — Break Orbit | Space combat on PC and Android</title>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-        <a class="wordmark" href="#top" aria-label="Starsunder home"><img class="brand-icon" src="starsunder-logo-500.png" alt="" width="44" height="44">STARSUNDER<span class="wordmark-dot">.</span></a>
-        <button class="menu-toggle menu-key" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-        <nav id="site-nav" aria-label="Main navigation"><a class="menu-key" href="#update">1.70</a><a class="menu-key" href="#story">Story</a><a class="menu-key" href="#fleet">Fleet</a><a class="menu-key" href="#pilots">Pilots</a><a class="menu-key" href="#campaign">Campaign</a><a class="menu-key" href="#gameplay">Gameplay</a><a class="nav-cta menu-key" href="#play">Play now <span aria-hidden="true">↗</span></a></nav>
+    <header class="mast">
+        <div class="frame mast-inner">
+            <a class="brand" href="#top" aria-label="Starsunder home">
+                <img src="assets/wordmark.webp" width="1280" height="196" alt="Starsunder">
+            </a>
+            <button type="button" class="nav-switch" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav" hidden><span></span><span></span></button>
+            <nav id="site-nav" aria-label="Main navigation">
+                <a href="#update">1.70</a>
+                <a href="#story">Story</a>
+                <a href="#fleet">Fleet</a>
+                <a href="#pilots">Pilots</a>
+                <a href="#campaign">Campaign</a>
+                <a href="#gameplay">Gameplay</a>
+            </nav>
+            <a class="quick-play" href="#play">Play free</a>
+        </div>
     </header>
 
     <main id="main">
-        <section class="hero" id="top" aria-labelledby="hero-title">
-            <div class="hero-nebula" aria-hidden="true"></div>
-            <div class="hero-inner section-shell">
-                <div class="hero-copy">
-                    <a class="eyebrow release-link" href="#update"><span class="status-dot"></span>1.70 is live · Break Orbit <span aria-hidden="true">↓</span></a>
-                    <h1 id="hero-title">CUT THRUST. <br><span>KEEP FIRING.</span></h1>
-                    <p class="hero-description">Coast between laser beams and fire back as you drift. Fly solo through Scoria or fight alongside friends on PC and Android.</p>
-                    <div class="hero-actions"><a class="button menu-key store-key" href="https://play.google.com/store/apps/details?id=com.starsunderstudio.starsunder" target="_blank" rel="noopener noreferrer" aria-label="Get Starsunder on Google Play"><svg class="store-key-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M3.6 1.8 13.3 11.5 3.6 21.2C3.3 21 3.1 20.6 3.1 20.1V2.9c0-.5.2-.9.5-1.1Z"/><path fill="#34A853" d="M3.6 1.8 13.3 11.5 16.4 8.4 5 1.9C4.5 1.6 4 1.6 3.6 1.8Z"/><path fill="#FBBC04" d="M16.4 8.4 13.3 11.5 16.4 14.6 20.1 12.5c.9-.5.9-1.5 0-2Z"/><path fill="#EA4335" d="M13.3 11.5 3.6 21.2c.4.2.9.2 1.4-.1l11.4-6.5Z"/></svg><span class="store-key-text"><small>Get it on</small><strong>Google Play</strong></span></a><a class="button button-primary menu-key" href="https://store.steampowered.com/app/5506880/Starsunder/" target="_blank" rel="noopener noreferrer">Get it on Steam <span aria-hidden="true">↗</span></a><a class="text-link menu-key" href="assets/films/breakaway.mp4" data-film="breakaway"><span class="play-icon" aria-hidden="true">▶</span> Watch trailer</a></div>
-                    <p class="platform-note">Free on Android <span>/</span> Free on PC</p>
-                </div>
-                <div class="hero-art">
-                    <span class="art-coordinate" aria-hidden="true">VECTOR / 021.8 <br>THRUST / ACTIVE</span>
-                    <div class="hero-ship-wrap">
-                        <span class="engine-trail trail-one" aria-hidden="true"></span>
-                        <span class="engine-trail trail-two" aria-hidden="true"></span>
-                        <img class="hero-ship" src="assets/manta-prestige.webp?v=167" alt="Manta with sweeping blue wings, gold trim and a ruby cockpit in the Pearl Crown skin" width="500" height="500" fetchpriority="high">
+        <section class="premiere crossfire" id="top" aria-labelledby="hero-title">
+            <div class="panorama" aria-hidden="true">
+                <img src="assets/films/crossfire-1920.webp" srcset="assets/films/crossfire-880.webp 880w, assets/films/crossfire-1920.webp 1920w"
+                     sizes="(max-width: 760px) 100vw, 78vw" alt="" width="1920" height="1080" fetchpriority="high">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="frame premiere-inner">
+                <div class="pitch">
+                    <a class="kicker" href="#update">Starsunder 1.70 <b></b> Break Orbit <span aria-hidden="true">↓</span></a>
+                    <h1 id="hero-title">Cut thrust.<br><em>Keep firing.</em></h1>
+                    <p>Slip past a barrage and fire back as you drift. Fly solo through Scoria or team up with friends on PC and Android.</p>
+                    <div class="stores">
+                        <a href="https://store.steampowered.com/app/5506880/Starsunder/" target="_blank" rel="noopener noreferrer" aria-label="Play Starsunder free on Steam"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M.8 13.7a11.33 11.33 0 1 1 1.1 3.5l4.4 1.85a3.52 3.52 0 0 0 6.37-1.94l4.27-3.08a5.03 5.03 0 1 0-5.67-5.01l-3.03 4.12a3.7 3.7 0 0 0-1.98.63L.68 11.5l.12 2.2zm12.02-4.72a3.41 3.41 0 1 0 6.82 0 3.41 3.41 0 1 0-6.82 0m.87 0a2.54 2.54 0 1 0 5.08 0 2.54 2.54 0 1 0-5.08 0M6.68 14.5a2.67 2.67 0 1 1-.11 4.1l1.54.64a2.14 2.14 0 1 0 1.63-3.96z"/></svg>Steam</a>
+                        <a href="https://play.google.com/store/apps/details?id=com.starsunderstudio.starsunder" target="_blank" rel="noopener noreferrer" aria-label="Get Starsunder on Google Play"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M3.6 1.8 13.3 11.5 3.6 21.2C3.3 21 3.1 20.6 3.1 20.1V2.9c0-.5.2-.9.5-1.1Z"/><path fill="#34A853" d="M3.6 1.8 13.3 11.5 16.4 8.4 5 1.9C4.5 1.6 4 1.6 3.6 1.8Z"/><path fill="#FBBC04" d="M16.4 8.4 13.3 11.5 16.4 14.6 20.1 12.5c.9-.5.9-1.5 0-2Z"/><path fill="#EA4335" d="M13.3 11.5 3.6 21.2c.4.2.9.2 1.4-.1l11.4-6.5Z"/></svg>Google Play</a>
                     </div>
-                    <div class="ship-callout"><span class="status-dot"></span><div><span class="micro">MANTA / PEARL CROWN</span><p>Classic flight</p></div></div>
                 </div>
-                <div class="hero-footer"><p>TOP-DOWN COMBAT. <br><strong>EVERY VECTOR MATTERS.</strong></p><div class="hero-stats"><span><strong>10</strong> SHIPS</span><span><strong>15</strong> ARENAS</span><span><strong>11</strong> MODES</span></div><a href="#fleet" class="explore-link">Explore your arsenal <span aria-hidden="true">↓</span></a></div>
+                <a class="trailer-link" id="trailer" href="assets/films/breakaway.mp4" data-title="Breakaway"
+                   data-portrait="assets/films/breakaway-vertical.mp4" data-poster="assets/films/breakaway.webp"
+                   data-captions="assets/films/breakaway.en.vtt" aria-label="Watch trailer · Breakaway (15 seconds)">
+                    <span class="play-disc" aria-hidden="true"></span>
+                    <span>Watch trailer<small>Breakaway <time datetime="PT15S">0:15</time></small></span>
+                </a>
             </div>
         </section>
 
         <section class="update" id="update" aria-labelledby="update-title">
-            <div class="section-shell update-grid">
-                <div class="update-copy">
-                    <p class="eyebrow">Version 1.70 / Steam &amp; Google Play</p>
-                    <h2 id="update-title">Break Orbit.</h2>
-                    <p>Skim the sand at Dune Bays, thread the glaciers of Ice Ridges, raid the vault at Twin Reefs and steal the flag in Switchback. Four planetary battlefields join a rotation of 42 layouts across 14 arenas.</p>
-                    <p>Boss Fight pairs ten flagships with ten battlegrounds at random. Learn to dodge 20 attacks, then take the controls when you’re chosen to fly the boss.</p>
-                    <div class="update-actions">
-                        <a class="button button-primary menu-key" href="#gameplay">See the arenas <span aria-hidden="true">↓</span></a>
-                        <a class="text-link menu-key" href="https://store.steampowered.com/news/app/5506880/view/373399425881475811" target="_blank" rel="noopener noreferrer">Patch notes <span aria-hidden="true">↗</span></a>
+            <div class="frame flight">
+                <div>
+                    <p class="kicker">Update 1.70 <b></b> Break Orbit</p>
+                    <h2 id="update-title">Four new battlefields</h2>
+                    <p>Skim the sand at Dune Bays, thread the glaciers of Ice Ridges, raid the vault at Twin Reefs and run the flag through Switchback.</p>
+                    <p>In Boss Fight, ten flagships rotate across ten battlegrounds. Dodge 20 attacks or take the controls when you’re picked as the boss.</p>
+                    <div class="flight-actions">
+                        <a href="#gameplay">Watch gameplay <span aria-hidden="true">↓</span></a>
+                        <a href="https://store.steampowered.com/news/app/5506880/view/373399425881475811" target="_blank" rel="noopener noreferrer">Patch notes <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
-                <a class="film-card" id="trailer" data-film="breakaway" data-title="Breakaway" data-portrait="assets/films/breakaway-vertical.mp4" href="assets/films/breakaway.mp4">
-                    <img src="assets/films/breakaway.webp" alt="" width="1200" height="675" loading="lazy">
-                    <span class="film-label"><span aria-hidden="true">▶</span> Breakaway · Watch trailer <time datetime="PT15S">0:15</time></span>
-                </a>
+                <div class="flight-gallery">
+                    <a href="assets/arenas/dune-bays.mp4" data-mobile="assets/arenas/dune-bays-mobile.mp4" data-title="Dune Bays" aria-label="Watch gameplay in Dune Bays"><img src="assets/arenas/dune-bays.webp" width="1040" height="480" loading="lazy" alt=""><span>Dune Bays</span></a>
+                    <a href="assets/arenas/ice-ridges.mp4" data-mobile="assets/arenas/ice-ridges-mobile.mp4" data-title="Ice Ridges" aria-label="Watch gameplay in Ice Ridges"><img src="assets/arenas/ice-ridges.webp" width="1040" height="480" loading="lazy" alt=""><span>Ice Ridges</span></a>
+                    <a href="assets/arenas/twin-reefs.mp4" data-mobile="assets/arenas/twin-reefs-mobile.mp4" data-title="Twin Reefs" aria-label="Watch gameplay in Twin Reefs"><img src="assets/arenas/twin-reefs.webp" width="1040" height="480" loading="lazy" alt=""><span>Twin Reefs</span></a>
+                    <a href="assets/arenas/switchback.mp4" data-mobile="assets/arenas/switchback-mobile.mp4" data-title="Switchback" aria-label="Watch gameplay in Switchback"><img src="assets/arenas/switchback.webp" width="1040" height="480" loading="lazy" alt=""><span>Switchback</span></a>
+                </div>
+            </div>
+            <div class="frame flight-numbers">
+                <a href="#fleet"><strong>10</strong> Ships</a>
+                <a href="#pilots"><strong>10</strong> Pilots</a>
+                <a href="#gameplay"><strong>42</strong> Layouts across 14 arenas</a>
+                <a href="#campaign"><strong>6</strong> Story missions</a>
             </div>
         </section>
 
-        <section class="story" id="story" aria-labelledby="story-title">
-            <div class="section-shell update-grid">
-                <div class="update-copy">
-                    <p class="eyebrow">Scoria / Prologue</p>
-                    <h2 id="story-title">Count the lights.</h2>
-                    <p>Twelve colonies went dark in a single night. A century later, Nova’s mum went looking for them. She left a paper chart on Nova’s bunk, with a pinhole for each colony and a note in pencil.</p>
-                    <blockquote>“Count the lights on the way home.”</blockquote>
-                    <p>Mira found a crystal that hummed in tune with her engine. In its light, Nova counted thirteen sparks. One hung beyond the edge of the paper.</p>
-                    <p>Then Iris picked out three taps at the end of a century-old warning. Nova knew that knock. It was how she used to ask if Mum was still awake. The reply came yesterday, from a reactor on Scoria.</p>
-                    <a class="story-link" href="#campaign">Follow the signal to Ashgate <span aria-hidden="true">↓</span></a>
+        <section class="prologue" id="story" aria-labelledby="story-title">
+            <div class="frame story-frame">
+                <div class="story-heading">
+                    <p class="kicker">Scoria <b></b> Prologue <span class="signal" aria-hidden="true"><i></i><i></i><i></i></span></p>
+                    <h2 id="story-title">Count the Lights</h2>
                 </div>
-                <a class="film-card" data-film="count-the-lights" data-title="Count the Lights" href="assets/films/count-the-lights.mp4">
-                    <img src="assets/films/count-the-lights.webp" alt="" width="1200" height="502" loading="lazy">
-                    <span class="film-label"><span aria-hidden="true">▶</span> Watch the story film <time datetime="PT42S">0:42</time></span>
+                <a class="story-screen" href="assets/films/count-the-lights.mp4" data-title="Count the Lights"
+                   data-poster="assets/films/count-the-lights.webp" data-captions="assets/films/count-the-lights.en.vtt"
+                   aria-label="Watch short film · Count the Lights (42 seconds)">
+                    <img src="assets/films/count-the-lights.webp" width="1200" height="502" loading="lazy" alt="Nova listening in her cockpit">
+                    <img src="assets/films/chart.webp" width="1200" height="502" loading="lazy" alt="A handwritten note beneath twelve stars" hidden>
+                    <img src="assets/films/rhea.webp" width="1200" height="502" loading="lazy" alt="Rhea turning towards the signal" hidden>
+                    <span class="film-strip"><span class="play-disc" aria-hidden="true"></span>Watch short film <time datetime="PT42S">0:42</time></span>
                 </a>
+                <div class="chapters">
+                    <div class="chapters-nav" role="tablist" aria-label="Story chapters" hidden>
+                        <button type="button" role="tab" id="chapter-1" aria-selected="true" aria-controls="lost">Nova</button>
+                        <button type="button" role="tab" id="chapter-2" aria-selected="false" aria-controls="chart" tabindex="-1">The chart</button>
+                        <button type="button" role="tab" id="chapter-3" aria-selected="false" aria-controls="signal" tabindex="-1">The signal</button>
+                    </div>
+                    <div class="passages">
+                        <div id="lost">
+                            <p>Twelve colonies went dark in a single night. A century later, Nova’s mum went looking for them. On Nova’s bunk she left a star chart and a note in pencil.</p>
+                            <blockquote>“Count the lights on the way home.”</blockquote>
+                        </div>
+                        <div id="chart">
+                            <p>Mira found a crystal that hummed in tune with her engine. Nova held the chart up to it. Light poured through twelve pinholes, one for each lost colony.</p>
+                            <p>A thirteenth spark hung beyond the edge of the paper.</p>
+                        </div>
+                        <div id="signal">
+                            <p>Iris heard three taps at the end of a century-old recording. Nova knew that knock. It was how she used to ask if Mum was awake.</p>
+                            <p>The taps came in yesterday. Now Nova and Rhea are following the signal to a reactor on Scoria.</p>
+                        </div>
+                    </div>
+                    <div class="story-forward">
+                        <button type="button" hidden>Next chapter <span aria-hidden="true">→</span></button>
+                        <a href="#campaign">Explore the campaign <span aria-hidden="true">↓</span></a>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -268,7 +315,7 @@
             </div>
         </section>
 
-        <section id="campaign" class="campaign section-shell" aria-labelledby="campaign-title"><div class="section-heading"><div><p class="eyebrow">03 / BEYOND THE ARENA</p><h2 id="campaign-title">GO IN ALONE. <br><span class="muted">COME BACK STRONGER.</span></h2></div><p>Follow the signal from Ashgate to the Crown Forge across six linked missions. Raid two bonus sites along the way. Make it out of the flood to see your pilot’s ending.</p></div><div class="campaign-layout"><div class="campaign-visual"><img src="assets/scoria-starfall.webp" alt="An orbital strike hits a silo as Manta escapes to the right in Starfall" width="1080" height="1440" loading="lazy"><div class="campaign-image-caption"><p class="eyebrow">STARFALL / THE ANVIL</p><h3>Lock on. <br>Get clear.</h3><p>Turn the orbital battery against its own silos.</p></div><span class="capture-label">IN-GAME CAPTURE</span></div><div class="mission-list" aria-label="Campaign missions"><details class="mission"><summary><span class="mission-number">01</span><span>First Contact<small>Ashgate Checkpoint</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Clear four patrols and survive the counterattack. Look for the wreck before you head back to dock.</p></details>
+        <section id="campaign" class="campaign section-shell" aria-labelledby="campaign-title"><div class="section-heading"><div><p class="eyebrow">03 / BEYOND THE ARENA</p><h2 id="campaign-title">THE SIGNAL <br><span class="muted">FROM SCORIA.</span></h2></div><p>Follow the signal from Ashgate to the Crown Forge across six linked missions. Raid two bonus sites along the way. Make it out of the flood to see your pilot’s ending.</p></div><div class="campaign-layout"><div class="campaign-visual"><img src="assets/scoria-starfall.webp" alt="An orbital strike hits a silo as Manta escapes to the right in Starfall" width="1080" height="1440" loading="lazy"><div class="campaign-image-caption"><p class="eyebrow">STARFALL / THE ANVIL</p><h3>Lock on. <br>Get clear.</h3><p>Turn the orbital battery against its own silos.</p></div><span class="capture-label">IN-GAME CAPTURE</span></div><div class="mission-list" aria-label="Campaign missions"><details class="mission"><summary><span class="mission-number">01</span><span>First Contact<small>Ashgate Checkpoint</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Clear four patrols and survive the counterattack. Look for the wreck before you head back to dock.</p></details>
 <details class="mission"><summary><span class="mission-number">02</span><span>Breaking In<small>Scorched Derelict</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Dodge the Deck Warden’s mines and lure it over a power cell to break its bow armor.</p></details>
 <details class="mission"><summary><span class="mission-number">03</span><span>Relay Run<small>Obsidian Veins</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Restore and defend three relays. Stop on a violet pad to trade relay cover for a lightning strike.</p></details>
 <details class="mission"><summary><span class="mission-number">04</span><span>Sealed Vault<small>Foundry Vault</small></span><span class="mission-plus" aria-hidden="true">+</span></summary><p>Destroy the core gun and scan the core. Slip past the turrets to bring down the Smelter, then fight your way home.</p></details>
@@ -301,8 +348,8 @@
 
         <section id="gameplay" class="reel section-shell" aria-labelledby="reel-title">
             <p class="eyebrow">04 / IN THE ARENA</p>
-            <h2 id="reel-title">THIS IS HOW IT FEELS.</h2>
-            <p class="reel-intro">See all four planetary layouts in action, then watch Manta, Payload, Vault Run and Arcball in real matches.</p>
+            <h2 id="reel-title">GAMEPLAY REEL.</h2>
+            <p class="reel-intro">Watch gameplay from all four planetary arenas, then see Manta in flight and teams competing in Payload, Vault Run and Arcball.</p>
 
             <div class="reel-stage" role="tabpanel" id="reel-panel" aria-labelledby="reel-tab-1">
                 <div class="reel-frame">
@@ -483,16 +530,24 @@
 
         <section id="play" class="play-section" aria-labelledby="play-title"><div class="section-shell"><div class="play-heading"><p class="eyebrow"><span class="status-dot"></span> YOUR NEXT SORTIE STARTS HERE</p><h2 id="play-title">TAKE THE <br><span>CONTROLS.</span></h2><p>Play free on PC and Android. <br>Use the same game version to join your friends.</p></div><div class="platform-grid"><article class="platform-card"><p class="micro">01 / ANDROID</p><h3>1.70 on Google Play.</h3><p>Fly with touch controls, join friends on PC or take on Scoria Daily. Choose from three save slots for your campaign runs.</p><a class="button menu-key store-key" href="https://play.google.com/store/apps/details?id=com.starsunderstudio.starsunder" target="_blank" rel="noopener noreferrer" aria-label="Get Starsunder on Google Play"><svg class="store-key-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M3.6 1.8 13.3 11.5 3.6 21.2C3.3 21 3.1 20.6 3.1 20.1V2.9c0-.5.2-.9.5-1.1Z"/><path fill="#34A853" d="M3.6 1.8 13.3 11.5 16.4 8.4 5 1.9C4.5 1.6 4 1.6 3.6 1.8Z"/><path fill="#FBBC04" d="M16.4 8.4 13.3 11.5 16.4 14.6 20.1 12.5c.9-.5.9-1.5 0-2Z"/><path fill="#EA4335" d="M13.3 11.5 3.6 21.2c.4.2.9.2 1.4-.1l11.4-6.5Z"/></svg><span class="store-key-text"><small>Get it on</small><strong>Google Play</strong></span></a></article><article class="platform-card"><p class="micro">02 / PC</p><h3>1.70 on Steam.</h3><p>In Direct mode, move with WASD, aim with the mouse and left-click to fire. Use F and G or Q and E for abilities. Rebind the keys in Setup.</p><a class="button button-primary menu-key" href="https://store.steampowered.com/app/5506880/Starsunder/" target="_blank" rel="noopener noreferrer">Get it on Steam <span aria-hidden="true">↗</span></a></article></div><div class="community-line"><div><strong>Good pilots don't fly in silence.</strong><p>Share feedback, find other pilots, and follow development.</p></div><a class="text-link menu-key" href="https://discord.gg/XwTTWFSf8B" target="_blank" rel="noopener noreferrer">Join our Discord <span aria-hidden="true">↗</span></a></div></div></section>
     </main>
-    <footer class="site-footer section-shell"><a class="wordmark" href="#top"><img class="brand-icon" src="starsunder-logo-500.png" alt="" width="44" height="44" loading="lazy">STARSUNDER<span class="wordmark-dot">.</span></a><div class="footer-links"><a href="https://starsunderstudio.com/" target="_blank" rel="noopener noreferrer">Starsunder Studio ↗</a><a href="https://x.com/starsunder_game" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.youtube.com/@Starsunder_Game" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.tiktok.com/@starsunder_game" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://www.instagram.com/starsunder_game" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div><div class="footer-bottom"><p>© 2026 Starsunder Studio</p><div><a href="privacy.html">Privacy</a><a href="delete-account.html">Delete account</a><span class="site-version">Site version: 54</span></div></div></footer>
+    <footer class="site-footer section-shell"><a class="wordmark" href="#top"><img class="brand-icon" src="starsunder-logo-192.png" alt="" width="44" height="44" loading="lazy">STARSUNDER<span class="wordmark-dot">.</span></a><div class="footer-links"><a href="https://starsunderstudio.com/" target="_blank" rel="noopener noreferrer">Starsunder Studio ↗</a><a href="https://x.com/starsunder_game" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.youtube.com/@Starsunder_Game" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.tiktok.com/@starsunder_game" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://www.instagram.com/starsunder_game" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div><div class="footer-bottom"><p>© 2026 Starsunder Studio</p><div><a href="privacy.html">Privacy</a><a href="delete-account.html">Delete account</a><span class="site-version">Site version: 55</span></div></div></footer>
     <dialog id="film-player" aria-labelledby="film-title">
-        <div class="film-bar">
-            <h2 id="film-title"></h2>
-            <form method="dialog"><button autofocus aria-label="Close video">Close <span aria-hidden="true">×</span></button></form>
+        <div class="theater">
+            <div class="film-tools">
+                <h2 id="film-title">Starsunder</h2>
+                <button type="button" class="change-cut" hidden></button>
+                <form method="dialog"><button aria-label="Close video" autofocus>×</button></form>
+            </div>
+            <video controls playsinline preload="none" aria-labelledby="film-title"></video>
+            <p class="film-error" role="status" hidden>Playback unavailable. <a>Open the video directly</a></p>
+            <div class="encore" hidden>
+                <button type="button" class="replay">Replay</button>
+                <button type="button" class="up-next"></button>
+            </div>
         </div>
-        <video playsinline controls preload="none"></video>
-        <p hidden>Can’t play here? <a href="assets/films/breakaway.mp4">Open the video directly</a></p>
     </dialog>
-    <script src="script.js?v=54" defer></script>
-    <script src="reel.js?v=54" defer></script>
+    <script src="cinema.js?v=55" defer></script>
+    <script src="script.js?v=55" defer></script>
+    <script src="reel.js?v=55" defer></script>
 </body>
 </html>

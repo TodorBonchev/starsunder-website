@@ -13,7 +13,7 @@
     clip-path:var(--key-shape);
 }
 /* Specificity covers the old per-control paint without changing their layout. */
-:is(.button,.text-link,.site-header nav a,.ship-tab,.skin-picker button,.difficulty-buttons button,.menu-toggle).menu-key {
+:is(.button,.text-link,.ship-tab,.skin-picker button,.difficulty-buttons button).menu-key {
     border:0;
     border-radius:0;
     background:var(--key-base);
@@ -78,12 +78,12 @@
     --key-stroke:#99ebff;
     transform:none;
 }
-:is(.button,.text-link,.site-header nav a,.ship-tab,.skin-picker button,.difficulty-buttons button,.menu-toggle).menu-key:focus-visible {
+:is(.button,.text-link,.ship-tab,.skin-picker button,.difficulty-buttons button).menu-key:focus-visible {
     --key-stroke:#99ebff;
     outline:2px solid var(--key-label);
     outline-offset:-5px;
 }
-:is(.button,.text-link,.site-header nav a,.ship-tab,.skin-picker button,.difficulty-buttons button,.menu-toggle).menu-key:active {
+:is(.button,.text-link,.ship-tab,.skin-picker button,.difficulty-buttons button).menu-key:active {
     transform:translateY(2px) scale(.98);
     filter:brightness(.9);
 }
@@ -144,23 +144,6 @@
     font-weight:600;
     letter-spacing:.01em;
 }
-.text-link.menu-key .play-icon {
-    border:0;
-    width:18px;
-    height:auto;
-    color:var(--cyan);
-}
-.site-header nav {
-    gap:8px;
-}
-.site-header nav a.menu-key {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    min-height:44px;
-    padding:9px 16px 13px;
-    font-size:15px;
-}
 .ship-tabs {
     gap:6px;
     border:0;
@@ -186,11 +169,6 @@
     padding:7px 6px 11px;
     font-size:15px;
 }
-.menu-toggle.menu-key {
-    --key-cut:7px;
-    height:44px;
-    padding-bottom:4px;
-}
 /* Media controls keep their large transparent hit area, with menu-styled visible keys. */
 .reel-toggle-glyph {
     border-radius:4px;
@@ -205,29 +183,7 @@
     background:linear-gradient(#202f49,#0e1625);
     box-shadow:0 3px #090e18;
 }
-@media(max-width:1100px) {
-    .site-header nav a.menu-key {
-        padding-inline:11px;
-        font-size:14px;
-    }
-}
-@media(min-width:801px) and (max-width:920px) {
-    .site-header nav { gap:5px; }
-    .site-header nav a.menu-key { padding-inline:8px; white-space:nowrap; }
-    .site-header .wordmark { font-size:23px; }
-    .site-header .nav-cta span { margin-left:5px; }
-}
 @media(max-width:800px) {
-    .site-header nav {
-        gap:8px;
-    }
-    .site-header nav>a.menu-key {
-        width:calc(50% - 4px);
-        font-size:17px;
-    }
-    .site-header nav>.nav-cta.menu-key {
-        width:100%;
-    }
     .ship-tab.menu-key {
         padding:9px 6px 13px 9%;
         font-size:14px;
@@ -252,42 +208,5 @@
     .difficulty-buttons {
         display:grid;
         grid-template-columns:repeat(3,minmax(0,1fr));
-    }
-}
-
-/* Keep both stores side by side, with a separate full-width gameplay key on phones. */
-.hero-actions .menu-key,.update-actions .menu-key {
-    justify-content:center;
-}
-.hero-actions .menu-key {
-    padding-inline:18px;
-    gap:12px;
-}
-@media(max-width:670px), (min-width:801px) and (max-width:950px) {
-    .hero-actions,.update-actions {
-        display:grid;
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-    .hero-actions .text-link {
-        grid-column:1/-1;
-    }
-    .hero-actions .button.menu-key,.update-actions .menu-key {
-        padding-inline:6px;
-        gap:7px;
-        font-size:clamp(13px,3.8vw,16px);
-    }
-    .hero-actions .store-key-text strong {
-        font-size:clamp(17px,5vw,20px);
-    }
-    .hero-actions .store-key-icon {
-        width:23px;
-    }
-    .hero-actions .button-primary span,.update-actions .menu-key span {
-        font-size:15px;
-    }
-}
-@media(max-width:365px) {
-    .hero-actions .button-primary span,.update-actions .menu-key span {
-        display:none;
     }
 }

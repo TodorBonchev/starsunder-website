@@ -47,3 +47,5 @@ Starsunder 1.70 — Break Orbit
 - Builds/Marketing/OrbitFilm/Breakaway/Final/Starsunder-Breakaway-{Wide,Vertical}-15s.mp4 -> assets/films/breakaway{,-vertical}.mp4 and the wide cover -> breakaway.webp.
 - Builds/Marketing/OrbitFilm/Afterburn/Final/Starsunder-Count-the-Lights-Afterburn.mp4 -> assets/films/count-the-lights.mp4 and poster at 7.92s. Afterburn-Cover.jpg -> assets/starsunder-170.jpg.
 - Original English SRTs exported as WebVTT. Both films combine rendered cinematic shots and recorded game footage with the original project audio.
+
+- WebP title treatment from OrbitFilm/Breakaway/title.png. Crossfire and portrait stills use the opening frame of the corresponding Breakaway edit. Chart and Rhea stills use 9.95s and 6.04s from Count the Lights. Small icons match the studio site.

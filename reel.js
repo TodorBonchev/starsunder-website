@@ -13,7 +13,8 @@ function initGameplayReel() {
     const tabs = Array.prototype.slice.call(section.querySelectorAll('.reel-tab'));
     if (!stage || videos.length !== 2 || !poster || !toggle || !sizeLabel || !expand || !status || !rail || !tabs.length) return;
 
-    const wantsLessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const film = document.getElementById('film-player');
     const conn = navigator.connection || {};
     const frugal = conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || '');
     const narrow = window.matchMedia('(max-width: 768px)').matches;
@@ -22,13 +23,13 @@ function initGameplayReel() {
     // Data Saver gets the small cut on any viewport; only desktop broadband buffers ahead.
     const useMobileCut = narrow || frugal;
     const prefetchAhead = fine && !narrow && !frugal;
-    // auto: play on arrival and chain through the clips while on screen.
-    // manual: poster plus an explicit Play, no chaining. A refused autoplay flips to manual.
-    let mode = (wantsLessMotion || frugal || !canPlay) ? 'manual' : 'auto';
+    // A browser refusal stays manual even if the viewer later changes motion preferences.
+    let autoplayAllowed = !frugal && canPlay;
+    const auto = () => autoplayAllowed && !motion.matches;
     if (!canPlay) stage.classList.add('no-video');
     if (frugal) stage.classList.add('is-frugal');
 
-    let current = 0, front = 0, armed = false, inView = false, userPaused = false;
+    let current = 0, front = 0, armed = false, visibleFraction = 0, userPaused = false;
     let cutToken = 0, armTimer = 0, nativeFs = false;
     const warmed = {};
     const noop = () => {};
@@ -38,6 +39,9 @@ function initGameplayReel() {
     const frontVideo = () => videos[front];
     const attached = (v) => !!v.getAttribute('src');
     const has = (cls) => stage.classList.contains(cls);
+    // A modal obscures the stage without changing its intersection with the viewport.
+    const onScreen = () => !document.hidden && !(film && film.open)
+        && (visibleFraction >= 0.15 || nativeFs || has('is-fullscreen'));
 
     function setLabel() {
         const tab = tabs[current];
@@ -91,16 +95,18 @@ function initGameplayReel() {
         setLabel();
     }
     function tryPlay(v) {
+        const token = cutToken;
         stage.classList.add('is-loading');
         stage.classList.remove('is-idle', 'is-error');
         status.textContent = '';
         const attempt = v.play();
         if (attempt && typeof attempt.catch === 'function') {
             attempt.catch((err) => {
+                if (token !== cutToken || v !== frontVideo() || !attached(v)) return;
                 const name = (err && err.name) || '';
                 if (name === 'AbortError') return;                       // a newer cut or a pause interrupted it: expected
                 if (name === 'NotSupportedError') { toIdle(true); return; } // the file itself failed to load
-                mode = 'manual';                                         // autoplay refused: keep the poster, free the bytes
+                autoplayAllowed = false;                                 // autoplay refused: keep the poster, free the bytes
                 toIdle(false);
             });
         }
@@ -117,7 +123,7 @@ function initGameplayReel() {
         // Keep the active tab in view on the phone rail. Only the rail scrolls, never the page.
         if (rail.scrollWidth > rail.clientWidth) {
             const left = tabs[i].offsetLeft - (rail.clientWidth - tabs[i].offsetWidth) / 2;
-            if (!wantsLessMotion && 'scrollBehavior' in document.documentElement.style) {
+            if (!motion.matches && 'scrollBehavior' in document.documentElement.style) {
                 rail.scrollTo({ left: left, behavior: 'smooth' });
             } else {
                 rail.scrollLeft = left;
@@ -138,11 +144,15 @@ function initGameplayReel() {
         stage.classList.remove('is-playing', 'is-paused', 'is-error', 'is-loading');
         status.textContent = '';
         const ready = showPoster(tabs[i]);
-        if (mode === 'auto') {
+        if (auto() && onScreen()) {
             userPaused = false;
             if (next.dataset.clip !== String(i)) attach(next, i);
             tryPlay(next);
         } else {
+            // A film or a tab switch can interrupt the 130ms cut. Keep the new
+            // poster, then re-arm on return instead of playing behind the film.
+            release(next);
+            armed = !auto();
             stage.classList.add('is-idle');
         }
         setLabel();
@@ -152,38 +162,47 @@ function initGameplayReel() {
         const token = ++cutToken;
         select(i);
         armed = true;
-        if (wantsLessMotion) { swapNow(i, token); return; }
+        if (motion.matches) { swapNow(i, token); return; }
         stage.classList.add('is-cutting');
         if (byUser) stage.classList.add('is-cutting-user');
         setTimeout(() => { if (token === cutToken) swapNow(i, token); }, 130);
     }
     // First show: no shutter, the poster is already up and the clip fades in over it.
     function arm() {
-        if (armed) return;
+        if (armed || !onScreen() || !auto()) return;
         armed = true;
-        if (mode === 'auto') { attach(frontVideo(), current); tryPlay(frontVideo()); }
+        userPaused = false;
+        attach(frontVideo(), current);
+        tryPlay(frontVideo());
         setLabel();
     }
     function sync() {
+        const visible = onScreen();
+        if (!armed && visible && visibleFraction >= 0.5 && auto()) {
+            if (!armTimer) armTimer = setTimeout(() => { armTimer = 0; arm(); }, 350);
+        } else if (armTimer) {
+            clearTimeout(armTimer);
+            armTimer = 0;
+        }
         const v = frontVideo();
-        if (!attached(v) || has('is-idle')) return;
-        if (inView && !document.hidden) {
-            if (!userPaused && !v.ended && v.paused) { const p = v.play(); if (p && p.catch) p.catch(noop); }
-        } else {
+        if (!visible) {
             v.pause();
+            if (attached(videos[1 - front])) release(videos[1 - front]);
+        } else if (attached(v) && !has('is-idle') && !userPaused && !v.ended && v.paused) {
+            tryPlay(v);
         }
     }
 
     videos.forEach((v) => {
         v.addEventListener('playing', () => {
-            if (v !== frontVideo()) return;
+            if (v !== frontVideo() || v.paused) return;
             stage.classList.add('is-playing');
             stage.classList.remove('is-loading', 'is-paused', 'is-error');
             status.textContent = '';
             setLabel();
             // Warm only the NEXT poster (~60KB) so the coming cut opens on a frame, not on black.
             const n = (current + 1) % tabs.length;
-            if (mode === 'auto' && !warmed[n]) { warmed[n] = true; (new Image()).src = tabs[n].dataset.poster; }
+            if (auto() && onScreen() && !warmed[n]) { warmed[n] = true; (new Image()).src = tabs[n].dataset.poster; }
         });
         v.addEventListener('timeupdate', () => {
             if (v !== frontVideo() || !v.duration) return;
@@ -191,7 +210,7 @@ function initGameplayReel() {
             // Desktop only: buffer the next clip in the standby element. It never plays until it is front.
             const n = (current + 1) % tabs.length;
             const standby = videos[1 - front];
-            if (prefetchAhead && mode === 'auto' && !nativeFs && standby.dataset.clip !== String(n)
+            if (prefetchAhead && auto() && onScreen() && !v.paused && !nativeFs && standby.dataset.clip !== String(n)
                 && v.currentTime / v.duration > 0.6) {
                 attach(standby, n, 'auto');
             }
@@ -199,8 +218,8 @@ function initGameplayReel() {
         v.addEventListener('ended', () => {
             if (v !== frontVideo()) return;
             // Inside the iPhone's native player a cut would dump the viewer back inline; loop in place instead.
-            if (nativeFs) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(noop); return; }
-            if (mode === 'auto') cutTo((current + 1) % tabs.length, false);
+            if (nativeFs && auto() && onScreen()) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(noop); return; }
+            if (auto()) cutTo((current + 1) % tabs.length, false);
             else toIdle(false);
         });
         v.addEventListener('error', () => {
@@ -281,34 +300,45 @@ function initGameplayReel() {
 
     // Boot: tab 1 selected, the idle glyph only in manual mode, nothing fetched yet.
     select(0);
-    if (mode === 'manual') stage.classList.add('is-idle');
+    if (!auto()) stage.classList.add('is-idle');
     setLabel();
 
     if ('IntersectionObserver' in window) {
-        // Warm poster 1 a screen early so the stage is never empty when it arrives. No video bytes.
+        // Warm the selected poster a screen early so the stage is never empty when it arrives.
         const warm = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => { if (entry.isIntersecting) { showPoster(tabs[0]); warm.disconnect(); } });
+            entries.forEach((entry) => { if (entry.isIntersecting) { showPoster(tabs[current]); warm.disconnect(); } });
         }, { rootMargin: '300px 0px' });
         warm.observe(stage);
         // Arrival gate: at least half visible for 350ms attaches clip 1, so a smooth-scroll
         // fly-by past the stage costs nothing. Under 15% pauses; back above resumes.
         new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                inView = entry.isIntersecting && entry.intersectionRatio >= 0.15;
-                if (!armed && entry.intersectionRatio >= 0.5) {
-                    if (!armTimer) armTimer = setTimeout(() => { armTimer = 0; arm(); }, 350);
-                } else if (armTimer) {
-                    clearTimeout(armTimer);
-                    armTimer = 0;
-                }
+                visibleFraction = entry.isIntersecting ? entry.intersectionRatio : 0;
                 sync();
             });
         }, { threshold: [0, 0.15, 0.5] }).observe(stage);
     } else {
         showPoster(tabs[0]);
-        inView = true;
+        visibleFraction = 1;
         arm();
     }
+    if (film && 'MutationObserver' in window) {
+        new MutationObserver(sync).observe(film, { attributes: true, attributeFilter: ['open'] });
+    }
+    function onMotionChange() {
+        if (motion.matches) {
+            // Keep the frame and the Play control. Nothing resumes without a tap.
+            userPaused = true;
+            frontVideo().pause();
+            release(videos[1 - front]);
+            stage.classList.remove('is-loading');
+            stage.classList.add(attached(frontVideo()) ? 'is-paused' : 'is-idle');
+            setLabel();
+        }
+        sync();
+    }
+    if (motion.addEventListener) motion.addEventListener('change', onMotionChange);
+    else if (motion.addListener) motion.addListener(onMotionChange);
     document.addEventListener('visibilitychange', sync);
 }
 
