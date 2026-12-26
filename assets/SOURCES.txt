@@ -39,3 +39,11 @@ Source root C:\dev\starsunder\Assets\Resources\Sprites
 C:\dev\starsunder\TestResults\Promo167\Starfall\frame111.png -> assets/scoria-starfall.webp
 C:\dev\starsunder\TestResults\Promo167\{Payload,Vault,Arcball,Manta}\gameplay.mp4 -> gameplay-{6,7,8,9}-v1.mp4 respectively, plus corresponding mobile, poster and thumb variants. HUD-free gameplay, camera rotated 90 degrees to fit the wide reel.
 assets/starsunder-167.jpg is a 1200×630 share preview rendered from the homepage with the existing cover, Manta Pearl Crown and the site typography.
+
+Starsunder 1.70 — Break Orbit
+- Assets/Resources/Sprites/pilots/{kai,tess,oren,mira,niko,lio}.png -> assets/pilot-{key}.webp at 512px, with original alpha.
+- Assets/Resources/Story/starsunder_story.json, ShipPilotCatalog and PilotRules provide the prologue, pilot logs and bonuses.
+- TestResults/Screenshots/{DuneBays,IceRidges,TwinReefs,Switchback}/Starsunder-*.mp4 -> assets/arenas/*.mp4 and matching WebP previews. Native 30 fps clips cropped to the 13:6 player. Six seconds per clip.
+- Builds/Marketing/OrbitFilm/Breakaway/Final/Starsunder-Breakaway-{Wide,Vertical}-15s.mp4 -> assets/films/breakaway{,-vertical}.mp4 and the wide cover -> breakaway.webp.
+- Builds/Marketing/OrbitFilm/Afterburn/Final/Starsunder-Count-the-Lights-Afterburn.mp4 -> assets/films/count-the-lights.mp4 and poster at 7.92s. Afterburn-Cover.jpg -> assets/starsunder-170.jpg.
+- Original English SRTs exported as WebVTT. Both films combine rendered cinematic shots and recorded game footage with the original project audio.

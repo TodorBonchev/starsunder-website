@@ -12,7 +12,7 @@ const fleet = [
     {key:'vesper',name:'Vesper',role:'Hit and run',description:'Line up a triple hit as your blades cross. If the target survives, dash past them and keep firing as you turn.',offense:['Fan Blades','Launch three blades. The outer pair curves back across your aim 12 units ahead.','fan_blades'],defense:['Slipstream','Dash, break missile locks and dodge projectiles for two seconds. Cover stops the dash.','slipstream'],skins:['Stock','Night Racer','Rosethorn','Eclipse']},
     {key:'anvil',name:'Anvil',role:'Area control',description:'Pull a squad out of position, then give your teammates time to move up behind a screen of flak.',offense:['Gravity Well','Pull enemies in for one second before the well explodes. Cover blocks both the pull and the blast.','gravity_well'],defense:['Flak Screen','Send out six pulses that each clear up to two incoming shots. Missiles take priority. Beams pass through.','flak_screen'],skins:['Stock','Redline','Frostforge','Sun King']},
     {key:'solace',name:'Solace',role:'Combat medic',description:'Keep a wounded teammate in sight. Hit an exposed hull to patch your own ship, then repair both of you at once.',offense:['Siphon Lance','Strike the first enemy in a line. Recover half the hull damage you deal, up to 12 HP.','siphon_lance'],defense:['Repair Wave','Restore up to 34 HP to your hull and 24 HP to the most damaged ally in sight within nine units.','repair_wave'],skins:['Stock','Sea Glass','Orchid','Dawnlight']},
-    {key:'manta',name:'Manta',role:'Close-range duelist',description:'Catch a rival with the edge of your sweep. When they fire back, use the recoil from your parry to open a gap.',offense:['Tidal Edge','Slash in a 100° arc. The coral edge deals extra damage to enemies five to eight units away.','tidal_edge'],defense:['Breakwater','Clear up to eight incoming shots, missiles first. The recoil kicks you back.','breakwater'],skins:['Stock','Riptide','Abyss','Pearl Crown']},
+    {key:'manta',name:'Manta',role:'Close-range duelist',description:'Drag a rival into close range with Tidal Edge. Parry their return fire to kick yourself clear.',offense:['Tidal Edge','Sweep a 100° arc. Push close ships away and pull in enemies 6–12 units out for extra damage. Cover blocks the sweep.','tidal_edge'],defense:['Breakwater','Clear up to eight incoming shots, missiles first. The recoil kicks you back.','breakwater'],skins:['Stock','Riptide','Abyss','Pearl Crown']},
 ];
 
 function initFleet() {
@@ -79,7 +79,7 @@ function dailyGear(date, mission) {
     // CampaignUpgradeKind order in CampaignUpgrades.qtn.
     const modifier = [
         'Kills explode for 30 damage.', 'Each kill repairs 8% hull.',
-        'Every fifth hit calls lightning.', 'Deal 40% more damage at 35% hull or less.',
+        'Primary hits charge lightning.', 'Deal 40% more damage at 35% hull or less.',
         'Kills boost speed by 35% for four seconds.', 'Revive once at 35% hull.'
     ][Math.floor(mix / 20) % 6];
     return { loadout: element + ' ' + weapon, modifier };
@@ -159,3 +159,52 @@ initFleet();
 initDifficultyPreview();
 initNavigation();
 initDaily();
+
+// The cards are normal MP4 links without dialog support. Choose the camera once
+// per viewing so rotating a phone mid-film doesn't reset playback or captions.
+function initFilms() {
+    const player = document.getElementById('film-player');
+    if (!player || !player.showModal) return;
+    const video = player.querySelector('video');
+    const fallback = player.querySelector('p');
+    const cards = new Map(Array.from(document.querySelectorAll('.film-card'), card => [card.dataset.film, card]));
+
+    for (const link of document.querySelectorAll('a[data-film]')) {
+        const card = cards.get(link.dataset.film);
+        if (!card) continue;
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            const portrait = card.dataset.portrait && window.matchMedia('(orientation: portrait)').matches;
+            const source = portrait ? card.dataset.portrait : card.href;
+            player.classList.toggle('portrait', Boolean(portrait));
+            player.querySelector('h2').textContent = card.dataset.title;
+            fallback.hidden = true;
+            fallback.querySelector('a').href = source;
+            const captions = document.createElement('track');
+            captions.kind = 'captions';
+            captions.srclang = 'en';
+            captions.label = 'English';
+            captions.src = card.href.replace(/\.mp4$/, '.en.vtt');
+            video.replaceChildren(captions);
+            video.src = source;
+            player.showModal();
+            // The native controls remain available if playback requires a second tap.
+            video.play().catch(() => { if (video.error) fallback.hidden = false; });
+        });
+    }
+    video.addEventListener('error', () => { if (player.open) fallback.hidden = false; });
+    player.addEventListener('click', event => {
+        if (event.target === player) player.close();
+    });
+    player.addEventListener('close', () => {
+        if (player.open) return;
+        video.pause();
+        video.removeAttribute('src');
+        video.replaceChildren();
+        video.load();
+    });
+}
+
+initFilms();
